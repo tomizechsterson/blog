@@ -1,0 +1,35 @@
+{# Port of app/projects/page.tsx + components/Card.tsx. #}
+{% extends "base.html" %}
+
+{% block title %}Projects | {{ config.title }}{% endblock title %}
+
+{% block content %}
+<div class="divide-y divide-gray-200 dark:divide-gray-700">
+  <div class="space-y-2 pt-6 pb-8 md:space-y-5">
+    {{ <page_heading title="Projects" /> }}
+    <p class="text-lg leading-7 text-gray-500 dark:text-gray-400">{{ config.extra.projects_description }}</p>
+  </div>
+  <div class="container py-12">
+    <div class="-m-4 flex flex-wrap">
+      {% for project in section.pages | sort(attribute="extra.card_sort_order") | reverse %}
+      <div class="md max-w-[544px] p-4 md:w-1/3">
+        <div class="{% if project.extra.card_img %}h-full {% endif %}overflow-hidden rounded-md border-2 border-gray-200/60 dark:border-gray-700/60">
+          {% if project.extra.card_img %}
+          <a class="break-words" href="{{ project.path }}" aria-label="Link to {{ project.title }}">
+            <img alt="{{ project.title }}" src="{{ project.extra.card_img }}" class="object-cover object-center md:h-36 lg:h-48" width="544" height="306" loading="lazy" decoding="async" />
+          </a>
+          {% endif %}
+          <div class="p-6">
+            <h2 class="mb-3 text-2xl leading-8 font-bold tracking-tight">
+              <a class="break-words" href="{{ project.path }}" aria-label="Link to {{ project.title }}">{{ project.title }}</a>
+            </h2>
+            <p class="prose mb-3 max-w-none text-gray-500 dark:text-gray-400">{{ project.description }}</p>
+            <a href="{{ project.path }}" class="break-words text-primary-500 hover:text-primary-600 dark:hover:text-primary-400 text-base leading-6 font-medium" aria-label="Link to {{ project.title }}">Learn more &rarr;</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,79 @@
+{# Port of layouts/PostLayoutReduced.tsx, the layout all 23 posts use. #}
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description or config.description }}{% endblock description %}
+
+{% block content %}
+{# The conversion script leaves a marker where <TOCInline> stood; a component
+   in the Markdown cannot fill it because page.toc is built after content renders. #}
+{% set body = page.content | safe %}
+{% if page.extra.toc %}
+  {% set toc_html = <toc headers={page.toc} to_heading={page.extra.toc.to_heading} exclude={page.extra.toc.exclude or ""} collapse={page.extra.toc.collapse or false} /> %}
+  {% set body = body | replace(from="<!-- toc -->", to=toc_html | safe) %}
+{% endif %}
+<section class="mx-auto max-w-3xl px-4 sm:px-6 xl:max-w-5xl xl:px-0">
+  <article>
+    <div class="xl:divide-y xl:divide-gray-200 xl:dark:divide-gray-700">
+      <header class="pt-6 xl:pb-6">
+        <div class="space-y-1 text-center">
+          <dl class="space-y-10">
+            <div>
+              <dt class="sr-only">Published on</dt>
+              <dd class="text-base leading-6 font-medium text-gray-500 dark:text-gray-400">
+                <time datetime="{{ page.date }}">{{ page.date | date(format="%A, %B %-d, %Y") }}</time>
+              </dd>
+            </div>
+          </dl>
+          <div>
+            <h1 class="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-5xl md:leading-14 dark:text-gray-100">{{ page.title }}</h1>
+          </div>
+        </div>
+      </header>
+      <div class="pt-2 text-center text-xs text-gray-400 sm:text-sm sm:text-gray-500 xl:hidden">est. {{ page.reading_time }} min read</div>
+      <div class="divide-y divide-gray-200 pb-8 xl:grid xl:grid-cols-4 xl:gap-x-6 xl:divide-y-0 dark:divide-gray-700" style="grid-template-rows: auto 1fr">
+        <div class="divide-y divide-gray-200 xl:col-span-3 xl:row-span-2 xl:pb-0 dark:divide-gray-700">
+          <div class="prose dark:prose-invert max-w-none pt-10 pb-8">{{ body }}</div>
+        </div>
+        <footer>
+          <div class="hidden pt-4 text-sm text-gray-500 xl:flex dark:border-gray-700">approx. {{ page.reading_time }} min read</div>
+          <div class="divide-gray-200 text-sm leading-5 font-medium xl:col-start-1 xl:row-start-2 xl:divide-y dark:divide-gray-700">
+            {% if page.taxonomies.tags %}
+            <div class="py-4 xl:py-8">
+              <h2 class="text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">Tags</h2>
+              <div class="flex flex-wrap">
+                {% for tag in page.taxonomies.tags %}{{ <tag_link text={tag} /> }}{% endfor %}
+              </div>
+            </div>
+            {% endif %}
+            {# Zola sorts newest first, so `lower` is the newer post and `higher` the older. #}
+            {% if page.lower or page.higher %}
+            <div class="flex justify-between py-4 xl:block xl:space-y-8 xl:py-8">
+              {% if page.lower %}
+              <div>
+                <h2 class="text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">Next Article</h2>
+                <div class="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400">
+                  <a class="break-words" href="{{ page.lower.path }}">{{ page.lower.title }}</a>
+                </div>
+              </div>
+              {% endif %}
+              {% if page.higher %}
+              <div>
+                <h2 class="text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">Previous Article</h2>
+                <div class="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400">
+                  <a class="break-words" href="{{ page.higher.path }}">{{ page.higher.title }}</a>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+            {% endif %}
+          </div>
+          <div class="pt-4 xl:pt-8">
+            <a href="/blog/" class="break-words text-primary-500 hover:text-primary-600 dark:hover:text-primary-400">&larr; Back to the blog</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </article>
+</section>
+{% endblock content %}

@@ -1,0 +1,44 @@
+{# Port of layouts/ProjectLayout.tsx. #}
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description or config.description }}{% endblock description %}
+
+{% block content %}
+{% set projects = get_section(path="projects/_index.md") %}
+<div class="divide-y divide-gray-200 dark:divide-gray-700">
+  <div class="space-y-2 pt-6 pb-8 md:space-y-5">
+    {{ <page_heading title={page.title} /> }}
+  </div>
+  <div class="items-start space-y-2 xl:grid xl:grid-cols-3 xl:space-y-0 xl:gap-x-8">
+    <div class="flex flex-col items-center pt-8">
+      <div class="flex space-x-7 pt-6">
+        {% if page.extra.initial_demo %}
+        <a href="{{ page.extra.initial_demo }}" aria-label="Link to {{ page.title }} initial demo" class="break-words text-primary-500 hover:text-primary-600 dark:hover:text-primary-400">Initial Demo</a>
+        {% endif %}
+        {% if page.extra.current_demo %}
+        <a href="{{ page.extra.current_demo }}" aria-label="Link to {{ page.title }} current demo" class="break-words text-primary-500 hover:text-primary-600 dark:hover:text-primary-400">Current Demo</a>
+        {% endif %}
+      </div>
+      {% for image in page.extra.images or [] %}
+      <img src="{{ image }}" alt="screenshot" width="356" height="200" class="pb-2" loading="lazy" decoding="async" />
+      {% endfor %}
+      <ul class="list-disc pb-5">
+        Notes:
+        {% for note in page.extra.notes or [] %}<li>{{ note }}</li>{% endfor %}
+      </ul>
+      <div>
+        Other Projects:
+        <ul>
+          {% for other in projects.pages %}{% if other.path != page.path %}
+          <li class="py-1">
+            <a href="{{ other.path }}" class="break-words text-primary-500 hover:text-primary-600 dark:hover:text-primary-400">{{ other.title }}</a>
+          </li>
+          {% endif %}{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="prose dark:prose-invert max-w-none pt-8 pb-8 xl:col-span-2">{{ page.content | safe }}</div>
+  </div>
+</div>
+{% endblock content %}

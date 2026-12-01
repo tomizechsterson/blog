@@ -1,0 +1,56 @@
+{# Shared fragments. Components are global (no import) and hygienic: they see
+   only the arguments passed in, never `page` or `config`. #}
+
+{# Port of components/Tag.tsx. #}
+{% component tag_link(text: string) %}
+<a href="/tags/{{ text | slugify }}/" class="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400 mr-3 text-sm font-medium uppercase">{{ text | replace(from=" ", to="-") }}</a>
+{% endcomponent tag_link %}
+
+{% component page_heading(title: string) %}
+<h1 class="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">{{ title }}</h1>
+{% endcomponent page_heading %}
+
+{# Replaces the MDX <Image> (next/image) component; called from Markdown content. #}
+{% component image(src: string, alt: string = "", title: string = "", width: integer = 0, height: integer = 0) %}
+<img src="{{ src }}" alt="{{ alt }}"{% if title %} title="{{ title }}"{% endif %}{% if width %} width="{{ width }}"{% endif %}{% if height %} height="{{ height }}"{% endif %} loading="lazy" decoding="async" />
+{% endcomponent image %}
+
+{# Port of pliny's <TOCInline asDisclosure>. `headers` is page.toc. #}
+{% component toc(headers, to_heading: integer = 6, exclude: string = "", collapse: bool = false) %}
+<details{% if not collapse %} open{% endif %}>
+  <summary class="ml-6 pt-2 pb-2 text-xl font-bold">Table of Contents</summary>
+  <div class="ml-6">{{ <toc_list headers={headers} to_heading={to_heading} exclude={exclude} /> }}</div>
+</details>
+{% endcomponent toc %}
+
+{% component toc_list(headers, to_heading: integer, exclude: string) %}
+<ul>
+  {% for header in headers %}{% if header.level <= to_heading and header.title != exclude %}
+  <li>
+    <a href="#{{ header.id }}">{{ header.title }}</a>
+    {% if header.children and header.level < to_heading %}{{ <toc_list headers={header.children} to_heading={to_heading} exclude={exclude} /> }}{% endif %}
+  </li>
+  {% endif %}{% endfor %}
+</ul>
+{% endcomponent toc_list %}
+
+{# Port of the Pagination component in layouts/ListLayoutWithTags.tsx. #}
+{% component pagination(current: integer, total: integer, base_path: string) %}
+<div class="space-y-2 pt-6 pb-8 md:space-y-5">
+  <nav class="flex justify-between">
+    {% if current == 1 %}
+    <button class="cursor-auto disabled:opacity-50" disabled>Previous</button>
+    {% elif current == 2 %}
+    <a class="break-words" href="{{ base_path }}" rel="prev">Previous</a>
+    {% else %}
+    <a class="break-words" href="{{ base_path }}page/{{ current - 1 }}/" rel="prev">Previous</a>
+    {% endif %}
+    <span>{{ current }} of {{ total }}</span>
+    {% if current == total %}
+    <button class="cursor-auto disabled:opacity-50" disabled>Next</button>
+    {% else %}
+    <a class="break-words" href="{{ base_path }}page/{{ current + 1 }}/" rel="next">Next</a>
+    {% endif %}
+  </nav>
+</div>
+{% endcomponent pagination %}

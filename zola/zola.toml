@@ -1,0 +1,38 @@
+# Spike config. Mirrors data/siteMetadata.js; templates use relative paths
+# (page.path, not page.permalink) so Vercel preview hosts work unchanged.
+base_url = "https://www.tomaseychaner.com"
+title = "Tomas's Site"
+description = "This site appears to have a few things. Eventually, it will hopefully have more things. With any luck, these things will be meaningful and/or valuable in some way. Ideally, they'll be valuable for someone other than me, but that's up to you."
+default_language = "en"
+
+# paginate_by matches POSTS_PER_PAGE in the Next.js tag pages.
+taxonomies = [{ name = "tags", paginate_by = 5 }]
+
+# Not in the spike: feeds (/feed.xml parity needs a custom template) and search.
+generate_feeds = false
+build_search_index = false
+
+[markdown]
+external_links_target_blank = true
+github_alerts = true
+
+[markdown.highlighting]
+error_on_missing_language = true
+theme = "night-owl"
+
+[extra]
+author = "Tomas Eychaner"
+header_title = "A Site That Has Things"
+projects_description = "Things I'm currently working on, or believe are neat to share."
+email = "tomas.eychaner@startmail.com"
+github = "https://github.com/tomizechsterson"
+linkedin = "https://www.linkedin.com"
+pluralsight = "https://app.pluralsight.com/profile/tomaseychaner"
+rumble = "https://rumble.com/user/tomizechsterson"
+nav = [
+  { href = "/", title = "Home" },
+  { href = "/blog/", title = "Blog" },
+  { href = "/tags/", title = "Tags" },
+  { href = "/projects/", title = "Projects" },
+  { href = "/about/", title = "About" },
+]

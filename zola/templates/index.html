@@ -1,0 +1,49 @@
+{# Port of app/Main.tsx. #}
+{% extends "base.html" %}
+
+{% block content %}
+{% set blog = get_section(path="blog/_index.md") %}
+<div class="divide-y divide-gray-200 dark:divide-gray-700">
+  <div class="space-y-2 pt-6 pb-8 md:space-y-5">
+    {{ <page_heading title="Latest Things" /> }}
+    <p class="text-lg leading-7 text-gray-500 dark:text-gray-400">{{ config.description }}</p>
+  </div>
+  <ul class="divide-y divide-gray-200 dark:divide-gray-700">
+    {% for post in blog.pages[:5] %}
+    <li class="py-12">
+      <article>
+        <div class="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
+          <dl>
+            <dt class="sr-only">Published on</dt>
+            <dd class="text-base leading-6 font-medium text-gray-500 dark:text-gray-400">
+              <time datetime="{{ post.date }}">{{ post.date | date(format="%B %-d, %Y") }}</time>
+            </dd>
+          </dl>
+          <div class="space-y-5 xl:col-span-3">
+            <div class="space-y-6">
+              <div>
+                <h2 class="text-2xl leading-8 font-bold tracking-tight">
+                  <a href="{{ post.path }}" class="break-words text-gray-900 dark:text-gray-100">{{ post.title }}</a>
+                </h2>
+                <div class="flex flex-wrap">
+                  {% for tag in post.taxonomies.tags or [] %}{{ <tag_link text={tag} /> }}{% endfor %}
+                </div>
+              </div>
+              <div class="prose max-w-none text-gray-500 dark:text-gray-400">{{ post.description }}</div>
+            </div>
+            <div class="text-base leading-6 font-medium">
+              <a href="{{ post.path }}" class="break-words text-primary-500 hover:text-primary-600 dark:hover:text-primary-400" aria-label='Read more: "{{ post.title }}"'>Read more &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% if blog.pages | length > 5 %}
+<div class="flex justify-end text-base leading-6 font-medium">
+  <a href="/blog/" class="break-words text-primary-500 hover:text-primary-600 dark:hover:text-primary-400" aria-label="All posts">All Posts &rarr;</a>
+</div>
+{% endif %}
+{% endblock content %}
