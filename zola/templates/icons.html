@@ -10,12 +10,13 @@
 
 {% component icon_rumble(cls: string) %}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="{{ cls }}"> <title>Rumble</title> <path d="M13.99 13.55c.97-.74.97-2.17 0-2.93a22.37 22.37 0 0 0-4.51-2.77 1.8 1.8 0 0 0-2.54 1.42 22.7 22.7 0 0 0-.15 5.5 1.8 1.8 0 0 0 2.48 1.49c1.69-.7 3.27-1.6 4.72-2.7Zm7.25-5.4a5.66 5.66 0 0 1 .02 7.87 27.64 27.64 0 0 1-13.72 7.83 5.38 5.38 0 0 1-6.45-3.58c-1.6-5.2-1.36-11.08.18-16.3A5.36 5.36 0 0 1 7.57.13c5.14 1.18 9.97 4.2 13.67 8.02Z" clip-rule="evenodd" /> </svg>{% endcomponent icon_rumble %}
 
-{# Port of components/social-icons/index.tsx. #}
+{# Port of components/social-icons/index.tsx. Size classes are spelled out
+   whole because Tailwind only generates class names it can find in the source. #}
 {% component social_icon(kind: string, href: string = "", size: integer = 8) %}
 {% if href %}
 <a class="text-sm text-gray-500 transition hover:text-gray-600" target="_blank" rel="noopener noreferrer" href="{{ href }}">
   <span class="sr-only">{{ kind }}</span>
-  {% set cls = "hover:text-primary-500 dark:hover:text-primary-400 fill-current text-gray-700 dark:text-gray-200 h-" ~ size ~ " w-" ~ size %}
+  {% set cls = "hover:text-primary-500 dark:hover:text-primary-400 fill-current text-gray-700 dark:text-gray-200 " ~ ("h-6 w-6" if size == 6 else "h-8 w-8") %}
   {% if kind == "mail" %}{{ <icon_mail cls={cls} /> }}
   {% elif kind == "github" %}{{ <icon_github cls={cls} /> }}
   {% elif kind == "linkedin" %}{{ <icon_linkedin cls={cls} /> }}

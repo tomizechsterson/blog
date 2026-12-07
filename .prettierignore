@@ -24,3 +24,6 @@ coverage/
 # rewrite each other. Untracked as of the .gitignore entry, so this is only
 # belt-and-braces for a manual `prettier --write .`.
 next-env.d.ts
+
+# Tailwind CLI output; reformatting it makes every rebuild look like a change.
+zola/static/css/site.css
