@@ -5,9 +5,14 @@
 {% block description %}{{ page.description or config.description }}{% endblock description %}
 
 {% block content %}
+{# Footnotes: Zola links them by absolute permalink, which sends preview hosts
+   to production, and emits no heading. Both fixes are literal string swaps. #}
+{% set body = page.content
+  | safe
+  | replace(from=page.permalink ~ "#", to="#")
+  | replace(from=`<section class="footnotes">`, to=`<section class="footnotes"><h2 id="footnote-label">Footnotes</h2>` | safe) %}
 {# The conversion script leaves a marker where <TOCInline> stood; a component
    in the Markdown cannot fill it because page.toc is built after content renders. #}
-{% set body = page.content | safe %}
 {% if page.extra.toc %}
   {% set toc_html = <toc headers={page.toc} to_heading={page.extra.toc.to_heading} exclude={page.extra.toc.exclude or ""} collapse={page.extra.toc.collapse or false} /> %}
   {% set body = body | replace(from="<!-- toc -->", to=toc_html | safe) %}

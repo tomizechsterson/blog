@@ -25,3 +25,8 @@ pre > code[data-name]::before {
   float: right;
   color: #888;
 }
+
+/* Footnote back-reference arrows (↩), as .data-footnote-backref did for remark's output. */
+.footnotes a[href^='#fr-'] {
+  text-decoration: none;
+}
