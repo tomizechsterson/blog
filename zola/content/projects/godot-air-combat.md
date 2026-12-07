@@ -1,6 +1,6 @@
 +++
 title = "Air Combat"
-date = 2023-07-02T19:44:08Z
+date = 2023-07-02T19:44:08
 description = "A Godot walkthrough that creates a basic side-scrolling shoot-'em-up"
 
 [extra]

@@ -1,6 +1,6 @@
 +++
 title = "Current Learnings"
-date = 2025-09-20T14:21:05Z
+date = 2025-09-20T14:21:05
 description = "What have we learned so far?"
 
 [taxonomies]

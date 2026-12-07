@@ -1,6 +1,6 @@
 +++
 title = "Tomato Man"
-date = 2025-09-08T22:00:00Z
+date = 2025-09-08T22:00:00
 description = "A Godot project sized for a tutorial, but not from a tutorial"
 
 [extra]

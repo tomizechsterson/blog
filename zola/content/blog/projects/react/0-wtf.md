@@ -1,6 +1,6 @@
 +++
 title = "React Project Beginnings"
-date = 2025-07-14T22:00:00Z
+date = 2025-07-14T22:00:00
 description = "A new project for some reason"
 
 [taxonomies]

@@ -211,8 +211,12 @@ def toml_value(value):
     if isinstance(value, (datetime, date)):
         return value.isoformat()
     if isinstance(value, str):
-        # Bare TOML datetimes let Zola sort and format them.
-        return value if ISO_DATE.match(value) else json.dumps(value, ensure_ascii=False)
+        if ISO_DATE.match(value):
+            # Bare TOML datetimes let Zola sort and format them. The dates are the
+            # author's local clock time; the source's `Z` wrongly labels them UTC,
+            # so it is dropped rather than converted.
+            return value.removesuffix("Z")
+        return json.dumps(value, ensure_ascii=False)
     if isinstance(value, list):
         return "[" + ", ".join(toml_value(item) for item in value) + "]"
     if isinstance(value, dict):

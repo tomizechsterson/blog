@@ -1,6 +1,6 @@
 +++
 title = "Topdown Shooter"
-date = 2023-08-01T21:44:52Z
+date = 2023-08-01T21:44:52
 description = "A Godot tutorial that creates a simple topdown shooter"
 
 [extra]

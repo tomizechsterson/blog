@@ -1,6 +1,6 @@
 +++
 title = "Circle Jump"
-date = 2023-07-18T19:48:48Z
+date = 2023-07-18T19:48:48
 description = "A Godot tutorial that creates a simple one-tap game"
 
 [extra]

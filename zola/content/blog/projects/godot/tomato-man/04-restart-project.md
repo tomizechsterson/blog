@@ -1,6 +1,6 @@
 +++
 title = "Back to the Project"
-date = 2025-09-26T13:11:00Z
+date = 2025-09-26T13:11:00
 description = "What in the world are we actually doing now?"
 
 [taxonomies]

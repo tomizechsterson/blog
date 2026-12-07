@@ -1,6 +1,6 @@
 +++
 title = "Godot Topdown Shooter Project"
-date = 2023-08-01T21:44:52Z
+date = 2023-08-01T21:44:52
 description = "A Godot tutorial for more tinkering"
 
 [taxonomies]

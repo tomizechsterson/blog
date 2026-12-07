@@ -1,6 +1,6 @@
 +++
 title = "Godot v3.5.x HTML5 Exports Can Share Engine Assemblies"
-date = 2023-08-02T19:41:07Z
+date = 2023-08-02T19:41:07
 description = "Today I discovered a neat little trick involving Godot HTML 5 exports and their generated files"
 
 [taxonomies]

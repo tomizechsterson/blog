@@ -1,6 +1,6 @@
 +++
 title = "What Are We Really Building"
-date = 2025-07-06T21:39:00Z
+date = 2025-07-06T21:39:00
 draft = true
 description = "What are we REALLY doing here"
 

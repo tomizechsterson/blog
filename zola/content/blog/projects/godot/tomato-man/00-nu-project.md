@@ -1,6 +1,6 @@
 +++
 title = "Nu Project Hu Dis?"
-date = 2025-09-08T22:00:00Z
+date = 2025-09-08T22:00:00
 description = "Try dev-logging maybe?"
 
 [taxonomies]

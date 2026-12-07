@@ -1,6 +1,6 @@
 +++
 title = "Expectations Management"
-date = 2025-09-10T22:00:00Z
+date = 2025-09-10T22:00:00
 description = "Hey, we made it to two!"
 
 [taxonomies]

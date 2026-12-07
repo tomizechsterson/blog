@@ -1,6 +1,6 @@
 +++
 title = "Retro Platformer"
-date = 2023-07-04T11:51:58Z
+date = 2023-07-04T11:51:58
 description = "A Godot tutorial that creates a simple side-scrolling platformer"
 
 [extra]

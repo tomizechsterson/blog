@@ -1,6 +1,6 @@
 +++
 title = "Let's Try an RPG"
-date = 2026-02-03T12:22:00Z
+date = 2026-02-03T12:22:00
 description = "How hard can it be???"
 
 [taxonomies]

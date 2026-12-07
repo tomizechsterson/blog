@@ -1,6 +1,6 @@
 +++
 title = "Godot Circle Jump Project"
-date = 2023-07-18T19:48:48Z
+date = 2023-07-18T19:48:48
 description = "The beginning of a mobile-friendly, one-tap game"
 
 [taxonomies]

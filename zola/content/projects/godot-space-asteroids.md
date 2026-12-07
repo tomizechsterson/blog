@@ -1,6 +1,6 @@
 +++
 title = "Space Asteroids"
-date = 2023-06-03T12:30:00Z
+date = 2023-06-03T12:30:00
 description = "A Godot project walkthrough that gives you a good start to an Asteroids-like arcade shooter"
 
 [extra]

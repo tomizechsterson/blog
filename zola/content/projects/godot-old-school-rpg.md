@@ -1,6 +1,6 @@
 +++
 title = "Old School RPG"
-date = 2026-02-03T12:22:00Z
+date = 2026-02-03T12:22:00
 description = "Increasing scope to reminisce in the good ol' days"
 
 [extra]

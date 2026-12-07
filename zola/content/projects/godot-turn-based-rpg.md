@@ -1,6 +1,6 @@
 +++
 title = "Turn-Based RPG"
-date = 2023-09-18T19:34:17Z
+date = 2023-09-18T19:34:17
 description = "A Godot project walkthrough that implements a pretty feature-rich turn-based RPG"
 
 [extra]

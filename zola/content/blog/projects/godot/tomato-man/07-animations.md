@@ -1,6 +1,6 @@
 +++
 title = "Animations, Animations, Animations"
-date = 2025-12-24T01:30:00Z
+date = 2025-12-24T01:30:00
 description = "Turns out Godot animations have a neat feature"
 
 [taxonomies]

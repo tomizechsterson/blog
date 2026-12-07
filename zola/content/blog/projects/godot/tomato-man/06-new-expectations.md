@@ -1,6 +1,6 @@
 +++
 title = "Same, but Different"
-date = 2025-10-24T19:50:00Z
+date = 2025-10-24T19:50:00
 description = "New expectations going forward"
 
 [taxonomies]

@@ -1,6 +1,6 @@
 +++
 title = "And That's a Wrap for Tomato Man"
-date = 2026-01-05T12:05:00Z
+date = 2026-01-05T12:05:00
 description = "We've gone far enough with this one"
 
 [taxonomies]

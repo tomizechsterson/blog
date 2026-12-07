@@ -1,6 +1,6 @@
 +++
 title = "Level Progression"
-date = 2025-10-09T12:35:00Z
+date = 2025-10-09T12:35:00
 description = "Well that was something"
 
 [taxonomies]

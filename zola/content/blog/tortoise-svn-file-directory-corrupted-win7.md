@@ -1,7 +1,7 @@
 +++
 title = "Tortoise SVN Directory Corrupted in Windows 7"
-date = 2019-01-12T19:00:00Z
-updated = 2023-07-02T22:50:00Z
+date = 2019-01-12T19:00:00
+updated = 2023-07-02T22:50:00
 description = "When a Tortoise SVN file directory is corrupted in Windows 7, the solutions that Google produces work for everyone else but me. Go figure. This is the story of my glorious triumph over Tortoise's efforts to thwart my progress in whatever I was working on at the time."
 
 [taxonomies]

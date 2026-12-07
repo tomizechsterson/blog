@@ -1,6 +1,6 @@
 +++
 title = "Action RPG"
-date = 2023-08-06T15:46:53Z
+date = 2023-08-06T15:46:53
 description = "A Godot walkthrough that creates a basic action RPG"
 
 [extra]
