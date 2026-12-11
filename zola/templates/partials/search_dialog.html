@@ -1,0 +1,17 @@
+{# Replaces pliny's kbar palette. A native <dialog> supplies the backdrop,
+   focus handling, and Esc to close; behavior lives in static/js/site.js,
+   which fills [data-search-results] from Zola's search index. #}
+<dialog data-search-dialog aria-label="Search" class="mx-auto mt-[14vh] w-full max-w-xl bg-transparent p-4 backdrop:bg-gray-300/50 backdrop:backdrop-blur dark:backdrop:bg-black/50">
+  <div class="overflow-hidden rounded-2xl border border-gray-100 bg-gray-50 dark:border-gray-800 dark:bg-gray-900">
+    <div class="flex items-center space-x-4 p-4">
+      <span class="block w-5">
+        <svg class="text-gray-400 dark:text-gray-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </span>
+      <input data-search-input type="text" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" aria-label="Search the site" class="h-8 w-full border-0 bg-transparent p-0 text-gray-600 placeholder-gray-400 focus:ring-0 focus:outline-none dark:text-gray-200 dark:placeholder-gray-500" />
+      <kbd class="inline-block rounded border border-gray-400 px-1.5 align-middle text-xs leading-4 font-medium tracking-wide whitespace-nowrap text-gray-400">ESC</kbd>
+    </div>
+    <div data-search-results class="max-h-[400px] overflow-y-auto"></div>
+  </div>
+</dialog>
