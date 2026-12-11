@@ -194,6 +194,8 @@
 
 /* Heading anchor links (templates/anchor-link.html): shown on heading hover. */
 .content-header-link {
+  /* The heading's own color in each theme; the icon has no fill of its own. */
+  @apply text-gray-900 dark:text-gray-100;
   opacity: 0;
   margin-left: -24px;
   padding-right: 4px;
@@ -207,6 +209,7 @@
 .linkicon {
   display: inline-block;
   vertical-align: middle;
+  fill: currentColor;
 }
 
 /* Required by Zola's highlighter (giallo); see Zola's syntax highlighting docs. */
