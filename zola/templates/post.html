@@ -1,9 +1,6 @@
 {# Port of layouts/PostLayoutReduced.tsx, the layout all 23 posts use. #}
 {% extends "base.html" %}
 
-{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
-{% block description %}{{ page.description or config.description }}{% endblock description %}
-
 {% block content %}
 {# Footnotes: Zola links them by absolute permalink, which sends preview hosts
    to production, and emits no heading. Both fixes are literal string swaps. #}

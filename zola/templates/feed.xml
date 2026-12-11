@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+{#- RSS 2.0 for /feed.xml and each /tags/<tag>/feed.xml.
+
+    Links and GUIDs have no trailing slash because that is what the Next.js
+    site published; changing a GUID makes feed readers show every post as new.
+
+    Zola hands the site-wide feed every dated page, so projects are filtered
+    out here: the feed has only ever carried blog posts.
+
+    Dates are the author's local clock time labeled GMT, as the old feed did. -#}
+{%- set posts = [page for page in pages if page.path is starting_with(pat="/blog/")] -%}
+{%- set contact = config.extra.email ~ " (" ~ config.extra.author ~ ")" -%}
+{%- set rfc822 = "%a, %d %b %Y %H:%M:%S GMT" %}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ config.title }}</title>
+    <link>{{ config.base_url }}/blog</link>
+    <description>{{ config.description }}</description>
+    <language>en-us</language>
+    <managingEditor>{{ contact }}</managingEditor>
+    <webMaster>{{ contact }}</webMaster>
+    {%- if posts %}
+    <lastBuildDate>{{ posts[0].date | date(format=rfc822) }}</lastBuildDate>
+    {%- endif %}
+    <atom:link href="{{ feed_url | safe }}" rel="self" type="application/rss+xml"/>
+    {%- for post in posts %}
+    {%- set url = config.base_url ~ (post.path | trim_end(pat="/")) %}
+    <item>
+      <guid>{{ url }}</guid>
+      <title>{{ post.title }}</title>
+      <link>{{ url }}</link>
+      {%- if post.description %}
+      <description>{{ post.description }}</description>
+      {%- endif %}
+      <pubDate>{{ post.date | date(format=rfc822) }}</pubDate>
+      <author>{{ contact }}</author>
+      {%- for tag in post.taxonomies.tags or [] %}
+      <category>{{ tag }}</category>
+      {%- endfor %}
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

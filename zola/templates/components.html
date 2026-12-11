@@ -54,3 +54,9 @@
   </nav>
 </div>
 {% endcomponent pagination %}
+
+{# A JSON string literal for <script type="application/ld+json">. Tera has no
+   JSON filter; HTML auto-escaping would corrupt the value, so it is escaped
+   for JSON by hand and marked safe. "</" is broken up so a value can never
+   close the script element. #}
+{% component json_string(value: string) %}"{{ value | replace(from="\\", to="\\\\") | replace(from="\"", to="\\\"") | replace(from="</", to="<\\/") | safe }}"{% endcomponent json_string %}

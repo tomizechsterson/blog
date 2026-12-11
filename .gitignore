@@ -21,6 +21,8 @@ public/sitemap.xml
 # production
 /build
 *.xml
+# The Zola feed template is source, not generated output.
+!zola/templates/*.xml
 
 # rss feed
 /public/feed.xml

@@ -3,5 +3,12 @@
   "framework": null,
   "installCommand": "sh zola/scripts/install_zola.sh",
   "buildCommand": "/tmp/zola --root zola build",
-  "outputDirectory": "zola/public"
+  "outputDirectory": "zola/public",
+  "redirects": [
+    {
+      "source": "/tags/35x/:path*",
+      "destination": "/tags/3-5-x/:path*",
+      "permanent": true
+    }
+  ]
 }

@@ -192,6 +192,23 @@
   text-decoration: none;
 }
 
+/* Heading anchor links (templates/anchor-link.html): shown on heading hover. */
+.content-header-link {
+  opacity: 0;
+  margin-left: -24px;
+  padding-right: 4px;
+}
+
+:is(h1, h2, h3, h4, h5, h6):hover > a > .content-header-link,
+.content-header-link:hover {
+  opacity: 1;
+}
+
+.linkicon {
+  display: inline-block;
+  vertical-align: middle;
+}
+
 /* Required by Zola's highlighter (giallo); see Zola's syntax highlighting docs. */
 .giallo-l {
   display: inline-block;

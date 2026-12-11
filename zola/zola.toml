@@ -5,16 +5,22 @@ title = "Tomas's Site"
 description = "This site appears to have a few things. Eventually, it will hopefully have more things. With any luck, these things will be meaningful and/or valuable in some way. Ideally, they'll be valuable for someone other than me, but that's up to you."
 default_language = "en"
 
-# paginate_by matches POSTS_PER_PAGE in the Next.js tag pages.
-taxonomies = [{ name = "tags", paginate_by = 5 }]
+# paginate_by matches POSTS_PER_PAGE in the Next.js tag pages; feed gives each
+# tag its /tags/<tag>/feed.xml.
+taxonomies = [{ name = "tags", paginate_by = 5, feed = true }]
 
-# Not in the spike: feeds (/feed.xml parity needs a custom template) and search.
-generate_feeds = false
+# templates/feed.xml keeps the URL and item GUIDs the Next.js site published.
+generate_feeds = true
+feed_filenames = ["feed.xml"]
+
+# Search is not ported yet.
 build_search_index = false
 
 [markdown]
 external_links_target_blank = true
 github_alerts = true
+# Hover link beside each heading; markup in templates/anchor-link.html.
+insert_anchor_links = "left"
 bottom_footnotes = true
 
 [markdown.highlighting]
@@ -25,6 +31,8 @@ theme = "night-owl"
 author = "Tomas Eychaner"
 header_title = "A Site That Has Things"
 projects_description = "Things I'm currently working on, or believe are neat to share."
+locale = "en_US"
+social_banner = "/static/images/twitter-card.png"
 email = "tomas.eychaner@startmail.com"
 github = "https://github.com/tomizechsterson"
 linkedin = "https://www.linkedin.com"
