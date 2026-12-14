@@ -4,70 +4,78 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Stack
 
-Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS v4 · Contentlayer2 (MDX) · Yarn 4 (`packageManager` field is authoritative — do not use `npm` or `pnpm`).
+Zola 0.23 (static site generator, Tera v2 templates) · Tailwind CSS v4 via the standalone CLI · one hand-written script, `static/js/site.js`. Deployed on Vercel.
 
-Version-exact Next.js docs ship locally in `node_modules/next/dist/docs/` — prefer them over recalled API details.
+There is deliberately **no `package.json`, no npm, and no Node tooling**. The site left Next.js to get rid of the npm dependency tree. Do not add a package manifest, an npm-installed tool, or a JavaScript library; reach for a pinned standalone binary or a few lines of hand-written code instead.
+
+`README.md` is the authoring guide (front matter, tables of contents, images, code blocks, alerts). Read it before creating or editing content.
 
 ## Commands
 
-- `yarn dev` — local dev server: `contentlayer2 dev` (content watcher) and `next dev` run together under `concurrently`.
-- `yarn build` — `contentlayer2 build`, then `next build`, then `scripts/postbuild.mjs` (RSS generation). The contentlayer step regenerates `.contentlayer/generated/`, `app/tag-data.json`, and `public/search.json`.
-- `yarn serve` — serve the production build.
-- `yarn lint` — runs `contentlayer2 build` (the typecheck needs the generated types), then ESLint (`--fix`) on `app components layouts scripts`, then `tsc --noEmit`. This is the only typecheck path; there is no standalone `typecheck` script. `next lint` was removed in Next 16, so this calls `eslint` directly.
-- `yarn analyze` — `ANALYZE=true next build --webpack`, opens the bundle analyzer. `@next/bundle-analyzer` is webpack-only and silently no-ops under Turbopack, hence the flag.
+- `zola serve` — local preview at http://127.0.0.1:1111 with live reload.
+- `zola build` — build into `public/` (ignored). Fails on template errors and on unknown code-block languages.
+- `scripts/build_css.sh` — compile `styles/tailwind.css` into `static/css/site.css`. Add `--watch` while editing styles.
+- `scripts/install_tailwind.sh` — install the pinned Tailwind CLI locally.
 
-There are no automated tests in this repo.
+There are no automated tests, no linter, no pre-commit hook, and no CI. `zola build` succeeding is the gate; check visual changes in the browser.
 
-## Content pipeline
+## The compiled stylesheet is committed
 
-All long-form content is MDX under `data/`, transformed at build time by Contentlayer into a typed module set under `.contentlayer/generated/` (gitignored). App code imports the generated arrays via `contentlayer/generated` (e.g. `allBlogs`, `allProjects`, `allAuthors`).
+Vercel runs Zola only. It serves `static/css/site.css` exactly as committed and never runs Tailwind.
 
-Contentlayer runs as its own CLI step rather than through `next-contentlayer2` (no longer a dependency). That plugin generated content from a webpack `beforeCompile` hook, which Turbopack — the default bundler since Next 16 — never calls, so a cold build died on a missing `contentlayer/generated`.
+**After editing `styles/tailwind.css`, or adding a class to a template or to `static/js/site.js`, run `scripts/build_css.sh` and commit `static/css/site.css` in the same commit.** A forgotten rebuild deploys cleanly and silently ships stale styles.
 
-`package.json` pins every `@contentlayer2/*` package to a single version via `resolutions`. `pliny` depends on an older `contentlayer2`, and a second copy breaks generation outright: each copy builds its own `Symbol('contentlayer:Cwd')` DI tag, so services provided by one copy are invisible to the other.
+Tailwind scans only `templates/` and `static/js/`, and only finds class names written out whole. A name assembled at render time (`"h-" ~ size`) is not generated.
 
-**Schema is centralized in `contentlayer.config.ts`.** Three document types:
+## Zola 0.23 and Tera v2
 
-- **`Blog`** — `data/blog/**/*.mdx`. Frontmatter: `title`, `date` (required), `tags`, `lastmod`, `draft`, `summary`, `images`, `authors`, `layout`, `bibliography`, `canonicalUrl`. The `layout` field selects from `PostSimple | PostLayout | PostBanner | PostLayoutReduced` (default `PostLayout`); the mapping lives in `app/blog/[...slug]/page.tsx`.
-- **`Project`** — `data/projects/**/*.mdx`. Frontmatter: `title`, `date`, `cardSortOrder` (required), `summary`, `cardImg`, `initialDemo`, `currentDemo`, `images`, `notes`.
-- **`Authors`** — `data/authors/**/*.mdx`. `default.mdx` is the fallback when a blog post has no `authors` frontmatter.
+Zola 0.23 replaced its template engine. Most Zola themes, tutorials, and recalled syntax predate it and will not build. When unsure, read the docs at the pinned release tag rather than trusting memory.
 
-Adding a frontmatter field requires editing the corresponding `defineDocumentType` in `contentlayer.config.ts`; just adding it to MDX files will be silently dropped.
+- No `{% macro %}` or `{% import %}`. Use `{% component name(arg: type = default) %}`, called as `{{ <name arg="text" n={1} /> }}`. Components are global and see only their arguments, never `page` or `config`.
+- No shortcodes. Markdown content is rendered through Tera first, so components are called from content with the same syntax, and a literal `{{`, `{%`, or `{#` in a post (code blocks included) needs `{% raw %}`.
+- Undefined variables are errors beyond one level. Use `a or b`, `a?.b`, and `x is defined`.
+- Slicing is `xs[:5]`; the `slice` filter is gone.
+- `page.content | safe` must come before `replace`, and the replacement value needs `| safe` too.
+- There is no JSON filter; `json_string` in `templates/components.html` escapes by hand.
+- Whitespace in `templates/anchor-link.html` lands in front of heading text. Keep its trimming comment tags.
 
-Computed fields (`readingTime`, `slug`, `path`, `filePath`, `toc`, plus `structuredData` for Blog) are also defined there. `slug` strips the first path segment of `flattenedPath`, so `data/blog/foo/bar.mdx` has slug `foo/bar`.
+## Content
 
-The `onSuccess` hook in `contentlayer.config.ts` writes two derived files that **should not be hand-edited**:
+- `content/blog/**` — posts. The file path is the URL. Front matter is TOML.
+- `content/projects/*.md` — projects, listed on `/projects` by `extra.card_sort_order`, highest first.
+- `content/about.md` — the about page; profile fields are its `[extra]` values.
 
-- `app/tag-data.json` — tag → count map used by `/tags`.
-- `public/search.json` — kbar search index (only written when `siteMetadata.search.provider === 'kbar'`).
+Rules that are easy to get wrong:
 
-## Projects: the main deviation from the upstream template
+- **Every folder under `content/blog/` needs an `_index.md`** containing `transparent = true` and `render = false`. Without it, that folder's posts drop out of the blog list, tag pages, and feed while still building.
+- **Dates are the author's local clock time, written with no time zone and no `Z`.** Do not convert them or apply a time zone in templates.
+- Drafts (`draft = true`) are not built at all.
+- With the blog sorted by date, `page.lower` is the newer post and `page.higher` the older.
+- When asked to "add a project," create `content/projects/<slug>.md` with the front matter shown in the README.
 
-This repo started from the Pliny/Tailwind Next.js starter, but **the Projects section is rebuilt**. Upstream uses a static `projectsData.js` array of external links; here, each project is a first-class MDX document with its own dynamic route at `/projects/[...slug]` and its own RSS feed. `/projects` (`app/projects/page.tsx`) generates cards by sorting `allProjects` by `cardSortOrder` descending. Card hero images (`cardImg`) should be 16:9.
+## Templates
 
-When the user asks to "add a project," create `data/projects/<slug>.mdx` with the frontmatter above — do not modify or recreate a `projectsData.js`.
+- `base.html` is the shell; every page template extends it.
+- `partials/head_meta.html` produces all titles, descriptions, canonical URLs, Open Graph tags, and structured data. Page templates do not set their own.
+- `components.html` and `icons.html` hold the reusable components.
+- `post.html` rewrites Zola's footnote output (absolute links to in-page links, plus a heading) and fills the `<!-- toc -->` marker. Only posts get this; a footnote elsewhere would be uncorrected.
+- Link with `page.path`, never `page.permalink`. Permalinks are absolute on the production domain and break Vercel previews.
 
-## Routing
+## Things that must not change casually
 
-App Router under `app/`:
+- **Feed GUIDs.** `templates/feed.xml` emits item links and GUIDs without a trailing slash. Changing their form makes every feed reader re-announce every post.
+- **URLs.** Posts and tags are served at long-published URLs. A rename needs a redirect in `vercel.json`.
+- **`static/static/`.** The doubled name is intentional: Zola copies `static/` to the site root, and assets have always been served under `/static/...`.
+- **Security headers** in `vercel.json`. The content security policy allows inline scripts and `unsafe-eval` because the Godot web exports under `/static/games/` need them.
 
-- `app/blog/[...slug]/page.tsx` — blog posts. Catch-all because slugs may contain `/`.
-- `app/blog/page/[page]/` — paginated blog index.
-- `app/projects/[...slug]/page.tsx` — project pages.
-- `app/tags/[tag]/page/` — paginated tag listings.
+## Search
 
-All dynamic pages use `generateStaticParams` and are statically rendered at build.
+`zola.toml` builds a JSON index (`fuse_json` format, though no Fuse library is used) that `site.js` fetches on first open. The index lists a page once per ancestor section and has no dates; the script dedupes by path. Matching is exact substring, not fuzzy.
 
-## Path aliases (tsconfig.json)
+## Tool versions
 
-`@/components/*`, `@/data/*`, `@/layouts/*`, `@/css/*`. Contentlayer output is reached via the bare specifier `contentlayer/generated` (mapped to `./.contentlayer/generated`). Prefer these over relative `../../..` paths.
-
-`strict: false` but `strictNullChecks: true` — null/undefined are checked, broader strict-mode rules are not.
-
-## Site configuration
-
-`data/siteMetadata.js` is the single source of site-wide config (title, URLs, social links, analytics, comments, search, newsletter). The upstream `description` field has a sibling `projectsPageDescription` used on `/projects` — a local extension noted in `README.md`.
+Zola and Tailwind are each pinned by version and SHA-256 in `scripts/install_zola.sh` (Vercel's install step) and `scripts/install_tailwind.sh` (local only). Change the version and hash together.
 
 ## Generated / ignored
 
-`.contentlayer/`, `app/tag-data.json`, `public/search.json`, `public/feed.xml`, `public/sitemap.xml` are all generated. Edit the source (MDX, `siteMetadata.js`, `contentlayer.config.ts`, `scripts/rss.mjs`, `app/sitemap.ts`) rather than the output.
+`public/` is build output and ignored. `static/css/site.css` is generated but committed. Game `.pck` and `.wasm` files are in Git LFS.

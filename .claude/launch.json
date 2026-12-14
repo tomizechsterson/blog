@@ -4,14 +4,12 @@
     {
       "name": "zola",
       "runtimeExecutable": "zola",
-      "runtimeArgs": ["--root", "zola", "serve", "--port", "1111"],
+      "runtimeArgs": [
+        "serve",
+        "--port",
+        "1111"
+      ],
       "port": 1111
-    },
-    {
-      "name": "next",
-      "runtimeExecutable": "yarn",
-      "runtimeArgs": ["next", "start", "--port", "3000"],
-      "port": 3000
     }
   ]
 }
