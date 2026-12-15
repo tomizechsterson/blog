@@ -26,7 +26,5 @@ export function initThemeSwitch() {
     const stored = localStorage.getItem('theme') || 'system'
     const dark = stored === 'dark' || (stored === 'system' && systemDark.matches)
     document.documentElement.classList.toggle('dark', dark)
-    document.querySelector('[data-theme-icon="dark"]').classList.toggle('hidden', !dark)
-    document.querySelector('[data-theme-icon="light"]').classList.toggle('hidden', dark)
   }
 }
