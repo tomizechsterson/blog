@@ -1,25 +1,79 @@
 #!/bin/sh
-# Git pre-commit hook: block a commit when a staged file has a lint or
-# formatting problem. Covers the files named in biome.json (the hand-written
-# JavaScript, the stylesheet source, and JSON config); commits that stage
-# none of them pass straight through.
+# Git pre-commit hook. Blocks a commit when:
+#
+#   - a staged file has a lint or formatting problem, or
+#   - the committed stylesheet is out of date with what Tailwind would build.
+#
+# Both checks look only at relevant staged files, so a commit that touches
+# just posts passes straight through.
 #
 # Enabled per clone by scripts/install_hooks.sh, which links this file into
 # .git/hooks. Bypass once with `git commit --no-verify`.
 set -eu
 
-cd "$(git rev-parse --show-toplevel)"
+main() {
+  cd "$(git rev-parse --show-toplevel)"
+  check_lint
+  check_stylesheet
+}
 
-if ! command -v biome >/dev/null 2>&1; then
-  echo "pre-commit: biome is not installed. Run scripts/install_biome.sh," >&2
-  echo "or skip this check once with: git commit --no-verify" >&2
-  exit 1
-fi
+# Covers the files named in biome.json: the hand-written JavaScript, the
+# stylesheet source, and JSON config.
+check_lint() {
+  require biome scripts/install_biome.sh
 
-if ! biome check --staged --no-errors-on-unmatched; then
-  echo >&2
-  echo "pre-commit: commit blocked by the problems above." >&2
-  echo "Fix them (scripts/lint.sh --write applies the automatic fixes)," >&2
-  echo "stage the result, and commit again." >&2
+  if ! biome check --staged --no-errors-on-unmatched; then
+    echo >&2
+    echo "pre-commit: commit blocked by the problems above." >&2
+    echo "Fix them (scripts/lint.sh --write applies the automatic fixes)," >&2
+    echo "stage the result, and commit again." >&2
+    exit 1
+  fi
+}
+
+# Vercel serves static/css/site.css as committed and never runs Tailwind, so a
+# forgotten rebuild deploys without error and ships stale styles.
+#
+# Tailwind reads the working tree, not the index. With a relevant file only
+# partly staged, the scratch build can include classes this commit does not
+# introduce, and the check blocks until site.css matches the working tree.
+check_stylesheet() {
+  # What Tailwind builds from, plus the result itself.
+  if git diff --cached --quiet -- templates static/js styles static/css/site.css; then
+    return 0
+  fi
+  require tailwindcss scripts/install_tailwind.sh
+
+  fresh=$(mktemp)
+  trap 'rm -f "$fresh"' EXIT
+  if ! CSS_OUTPUT="$fresh" scripts/build_css.sh >/dev/null 2>&1; then
+    echo "pre-commit: the stylesheet failed to compile. Run scripts/build_css.sh to see why." >&2
+    exit 1
+  fi
+
+  if git show :static/css/site.css | cmp -s - "$fresh"; then
+    return 0
+  fi
+
+  echo "pre-commit: commit blocked. static/css/site.css is out of date." >&2
+  if cmp -s static/css/site.css "$fresh"; then
+    echo "It has been rebuilt but not staged. Run:" >&2
+  else
+    echo "Run:" >&2
+    echo "  scripts/build_css.sh" >&2
+  fi
+  echo "  git add static/css/site.css" >&2
+  echo "and commit again." >&2
   exit 1
-fi
+}
+
+# require <command> <install script>
+require() {
+  if ! command -v "$1" >/dev/null 2>&1; then
+    echo "pre-commit: $1 is not installed. Run $2," >&2
+    echo "or skip the checks once with: git commit --no-verify" >&2
+    exit 1
+  fi
+}
+
+main "$@"

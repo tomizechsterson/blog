@@ -173,8 +173,11 @@ nothing.
 3. Check the page locally.
 4. Commit `static/css/site.css` together with the change that needed it.
 
-To tell whether a rebuild is pending, run step 2 and then `git status`. If
-`static/css/site.css` shows as modified, it was stale.
+The pre-commit hook backs this up: when a commit stages a template, the
+script, or the stylesheet source, it compiles a scratch copy and blocks the
+commit if `static/css/site.css` does not match, telling you which of steps 2
+and 4 was missed. It only works where the hook is enabled (see
+[Setup](#setup)), and `git commit --no-verify` bypasses it.
 
 Editing a post's Markdown never needs a rebuild.
 
@@ -198,8 +201,9 @@ scripts/lint.sh --write
 ```
 
 A pre-commit hook runs the same check on staged files and blocks the commit
-if it finds a problem. It only looks at the files above, so a commit that
-touches just posts or templates passes straight through. Enable it once per
+if it finds a problem. It also blocks a commit that would leave the compiled
+stylesheet stale (see [Changing styles](#changing-styles)). A commit that
+touches just posts passes straight through. Enable it once per
 clone (see [Setup](#setup)); skip it for one commit with
 `git commit --no-verify`.
 
@@ -223,7 +227,7 @@ catches a broken template.
   ```
 
 - **Git LFS**, for the game files: `git lfs install`.
-- **Pre-commit hook**, after Biome is installed:
+- **Pre-commit hook**, after Biome and Tailwind are installed:
 
   ```sh
   scripts/install_hooks.sh

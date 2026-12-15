@@ -18,7 +18,7 @@ There is deliberately **no `package.json`, no npm, and no Node tooling**. The si
 - `scripts/lint.sh` — lint and format-check `static/js/`, `styles/`, and the JSON config with Biome. Add `--write` to apply formatting and safe fixes.
 - `scripts/install_tailwind.sh`, `scripts/install_biome.sh` — install the pinned tools locally.
 
-There are no automated tests and no CI, by choice. A pre-commit hook (`scripts/pre-commit`, enabled per clone by `scripts/install_hooks.sh`) runs Biome on staged files and blocks the commit on a problem; it checks nothing else. So the rest of the gate is manual: `zola build` must succeed, a stale `site.css` is on you to catch, and visual changes get checked in the browser. Biome does not check templates or Markdown.
+There are no automated tests and no CI, by choice. A pre-commit hook (`scripts/pre-commit`, enabled per clone by `scripts/install_hooks.sh`) blocks a commit on two things: a Biome problem in a staged file, and a `static/css/site.css` that does not match what Tailwind builds. It checks nothing else, and only where it has been enabled. So the rest of the gate is manual: `zola build` must succeed, and visual changes get checked in the browser. Biome does not check templates or Markdown.
 
 The hook is a plain script linked into `.git/hooks`, where Git LFS keeps its own hooks. Do not set `core.hooksPath` or add a hook manager; either would displace the LFS hooks.
 
@@ -26,7 +26,7 @@ The hook is a plain script linked into `.git/hooks`, where Git LFS keeps its own
 
 Vercel runs Zola only. It serves `static/css/site.css` exactly as committed and never runs Tailwind.
 
-**After editing `styles/tailwind.css`, or adding a class to a template or to `static/js/site.js`, run `scripts/build_css.sh` and commit `static/css/site.css` in the same commit.** A forgotten rebuild deploys cleanly and silently ships stale styles.
+**After editing `styles/tailwind.css`, or adding a class to a template or to `static/js/site.js`, run `scripts/build_css.sh` and commit `static/css/site.css` in the same commit.** A forgotten rebuild deploys cleanly and silently ships stale styles. The pre-commit hook catches this, but do the rebuild yourself rather than leaning on it: the hook can be bypassed or not installed.
 
 Tailwind scans only `templates/` and `static/js/`, and only finds class names written out whole. A name assembled at render time (`"h-" ~ size`) is not generated.
 
