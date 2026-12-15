@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Stack
 
-Zola 0.23 (static site generator, Tera v2 templates) · Tailwind CSS v4 via the standalone CLI · one hand-written script, `static/js/site.js`. Deployed on Vercel.
+Zola 0.23 (static site generator, Tera v2 templates) · Tailwind CSS v4 via the standalone CLI · a few small hand-written scripts in `static/js/`. Deployed on Vercel.
 
 There is deliberately **no `package.json`, no npm, and no Node tooling**. The site left Next.js to get rid of the npm dependency tree. Do not add a package manifest, an npm-installed tool, or a JavaScript library; reach for a pinned standalone binary or a few lines of hand-written code instead.
 
@@ -26,7 +26,7 @@ The hook is a plain script linked into `.git/hooks`, where Git LFS keeps its own
 
 Vercel runs Zola only. It serves `static/css/site.css` exactly as committed and never runs Tailwind.
 
-**After editing `styles/tailwind.css`, or adding a class to a template or to `static/js/site.js`, run `scripts/build_css.sh` and commit `static/css/site.css` in the same commit.** A forgotten rebuild deploys cleanly and silently ships stale styles. The pre-commit hook catches this, but do the rebuild yourself rather than leaning on it: the hook can be bypassed or not installed.
+**After editing `styles/tailwind.css`, or adding a class to a template or to a script in `static/js/`, run `scripts/build_css.sh` and commit `static/css/site.css` in the same commit.** A forgotten rebuild deploys cleanly and silently ships stale styles. The pre-commit hook catches this, but do the rebuild yourself rather than leaning on it: the hook can be bypassed or not installed.
 
 Tailwind scans only `templates/` and `static/js/`, and only finds class names written out whole. A name assembled at render time (`"h-" ~ size`) is not generated.
 
@@ -71,9 +71,15 @@ Rules that are easy to get wrong:
 - **`static/static/`.** The doubled name is intentional: Zola copies `static/` to the site root, and assets have always been served under `/static/...`.
 - **Security headers** in `vercel.json`. The content security policy allows inline scripts and `unsafe-eval` because the Godot web exports under `/static/games/` need them. `media-src 'self'` is what lets the `clip` component play video from this site; media hosted elsewhere is blocked. `zola serve` sends none of these headers, so a policy change can only be exercised on a Vercel deployment or a local server that adds them.
 
+## Client scripts
+
+`static/js/site.js` is the entry point, loaded with `<script type="module">`. It imports one file per feature (`theme-switch.js`, `mobile-nav.js`, `copy-buttons.js`, `search.js`) and calls each one's `init` function. To add a feature, add a file that exports an `init` function and import it there.
+
+These are native browser modules with no bundler. An import path must be the file's real relative URL with its extension (`./search.js`), and each file is a separate request. Do not add a bundler or a build step for them.
+
 ## Search
 
-`zola.toml` builds a JSON index (`fuse_json` format, though no Fuse library is used) that `site.js` fetches on first open. The index lists a page once per ancestor section and has no dates; the script dedupes by path. Matching is exact substring, not fuzzy.
+`zola.toml` builds a JSON index (`fuse_json` format, though no Fuse library is used) that `static/js/search.js` fetches on first open. The index lists a page once per ancestor section and has no dates; the script dedupes by path. Matching is exact substring, not fuzzy.
 
 ## Tool versions
 

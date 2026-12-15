@@ -12,7 +12,7 @@ taxonomies = [{ name = "tags", paginate_by = 5, feed = true }]
 generate_feeds = true
 feed_filenames = ["feed.xml"]
 
-# Written to /search_index.en.json and read by static/js/site.js.
+# Written to /search_index.en.json and read by static/js/search.js.
 build_search_index = true
 
 [markdown]
