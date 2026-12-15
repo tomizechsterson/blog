@@ -17,7 +17,7 @@ serves `static/css/site.css` exactly as committed.
 | `styles/tailwind.css` | Stylesheet source: theme, fonts, and hand-written rules |
 | `static/css/site.css` | Compiled stylesheet. Generated, but committed |
 | `static/js/site.js` | All client-side behavior: theme menu, mobile nav, copy buttons, search |
-| `static/static/` | Images, favicons, and game demos, served at `/static/...` |
+| `static/static/` | Images, clips, favicons, and game demos, served at `/static/...` |
 | `scripts/` | Install, build, and lint helpers |
 | `biome.json` | Lint and format settings |
 | `zola.toml` | Site settings, navigation links, and social links |
@@ -95,6 +95,30 @@ toc = { to_heading = 3, exclude = "Introduction", collapse = true }
 
 Numbers go in braces; text goes in quotes. Image files live under
 `static/static/images/`. Plain Markdown images (`![alt](/static/...)`) work too.
+
+### Clips (in place of GIFs)
+
+A GIF works as an image, but it loops forever and cannot be paused. For
+anything animated, convert it to a short silent video, which gets the
+browser's own play/pause control and is usually several times smaller:
+
+```sh
+scripts/gif_to_mp4.sh recording.gif static/static/videos/post-name/recording.mp4
+```
+
+The script prints the clip's width and height. Then, in the post:
+
+```
+{{ <clip src="/static/videos/post-name/recording.mp4" alt="What the clip shows" width={600} height={338} /> }}
+```
+
+The clip starts paused, loops while playing, and is not downloaded in full
+until someone presses play. Add `poster="/static/images/.../still.png"` to
+show a still image first; iPhones can otherwise show an empty box until play
+is pressed.
+
+The script needs [ffmpeg](https://ffmpeg.org/) (`sudo apt install ffmpeg` on
+Ubuntu). Only you run it; Vercel serves the committed `.mp4`.
 
 ### Code blocks
 

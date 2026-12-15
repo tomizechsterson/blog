@@ -60,7 +60,7 @@ Rules that are easy to get wrong:
 
 - `base.html` is the shell; every page template extends it.
 - `partials/head_meta.html` produces all titles, descriptions, canonical URLs, Open Graph tags, and structured data. Page templates do not set their own.
-- `components.html` and `icons.html` hold the reusable components.
+- `components.html` and `icons.html` hold the reusable components. Two are called from Markdown content: `image`, and `clip` for short silent videos used in place of GIFs (converted with `scripts/gif_to_mp4.sh`, which needs ffmpeg locally).
 - `post.html` rewrites Zola's footnote output (absolute links to in-page links, plus a heading) and fills the `<!-- toc -->` marker. Only posts get this; a footnote elsewhere would be uncorrected.
 - Link with `page.path`, never `page.permalink`. Permalinks are absolute on the production domain and break Vercel previews.
 
@@ -69,7 +69,7 @@ Rules that are easy to get wrong:
 - **Feed GUIDs.** `templates/feed.xml` emits item links and GUIDs without a trailing slash. Changing their form makes every feed reader re-announce every post.
 - **URLs.** Posts and tags are served at long-published URLs. A rename needs a redirect in `vercel.json`.
 - **`static/static/`.** The doubled name is intentional: Zola copies `static/` to the site root, and assets have always been served under `/static/...`.
-- **Security headers** in `vercel.json`. The content security policy allows inline scripts and `unsafe-eval` because the Godot web exports under `/static/games/` need them.
+- **Security headers** in `vercel.json`. The content security policy allows inline scripts and `unsafe-eval` because the Godot web exports under `/static/games/` need them. `media-src 'self'` is what lets the `clip` component play video from this site; media hosted elsewhere is blocked. `zola serve` sends none of these headers, so a policy change can only be exercised on a Vercel deployment or a local server that adds them.
 
 ## Search
 

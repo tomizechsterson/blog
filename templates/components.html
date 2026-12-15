@@ -15,6 +15,17 @@
 <img src="{{ src }}" alt="{{ alt }}"{% if title %} title="{{ title }}"{% endif %}{% if width %} width="{{ width }}"{% endif %}{% if height %} height="{{ height }}"{% endif %} loading="lazy" decoding="async" />
 {% endcomponent image %}
 
+{# A short silent clip, used where a GIF would go; called from Markdown content.
+   It starts paused and fetches only its first frame until played. `poster` is
+   an optional still image for browsers that show nothing before playback. #}
+{% component clip(src: string, alt: string = "", width: integer = 0, height: integer = 0, poster: string = "") %}
+<video src="{{ src }}" controls loop muted playsinline preload="metadata"
+  {%- if poster %} poster="{{ poster }}"{% endif %}
+  {%- if width %} width="{{ width }}"{% endif %}
+  {%- if height %} height="{{ height }}"{% endif %}
+  {%- if alt %} aria-label="{{ alt }}"{% endif %}></video>
+{% endcomponent clip %}
+
 {# Collapsible table of contents. `headers` is page.toc. #}
 {% component toc(headers, to_heading: integer = 6, exclude: string = "", collapse: bool = false) %}
 <details{% if not collapse %} open{% endif %}>
