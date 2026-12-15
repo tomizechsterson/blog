@@ -51,7 +51,7 @@ function initMobileNav() {
 function initCopyButtons() {
   const clipboard =
     'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2'
-  const clipboardChecked = clipboard + 'm-6 9l2 2 4-4'
+  const clipboardChecked = `${clipboard}m-6 9l2 2 4-4`
 
   document.querySelectorAll('.prose pre').forEach((pre) => {
     const wrapper = document.createElement('div')
@@ -185,8 +185,8 @@ function initSearch() {
   function highlight() {
     links.forEach((link, index) => {
       const isActive = index === active
-      activeItem.forEach((name) => link.classList.toggle(name, isActive))
-      idleItem.forEach((name) => link.classList.toggle(name, !isActive))
+      for (const name of activeItem) link.classList.toggle(name, isActive)
+      for (const name of idleItem) link.classList.toggle(name, !isActive)
       link.firstChild.classList.toggle('text-gray-200', isActive)
       link.firstChild.classList.toggle('text-gray-400', !isActive)
     })

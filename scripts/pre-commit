@@ -1,0 +1,25 @@
+#!/bin/sh
+# Git pre-commit hook: block a commit when a staged file has a lint or
+# formatting problem. Covers the files named in biome.json (the hand-written
+# JavaScript, the stylesheet source, and JSON config); commits that stage
+# none of them pass straight through.
+#
+# Enabled per clone by scripts/install_hooks.sh, which links this file into
+# .git/hooks. Bypass once with `git commit --no-verify`.
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+
+if ! command -v biome >/dev/null 2>&1; then
+  echo "pre-commit: biome is not installed. Run scripts/install_biome.sh," >&2
+  echo "or skip this check once with: git commit --no-verify" >&2
+  exit 1
+fi
+
+if ! biome check --staged --no-errors-on-unmatched; then
+  echo >&2
+  echo "pre-commit: commit blocked by the problems above." >&2
+  echo "Fix them (scripts/lint.sh --write applies the automatic fixes)," >&2
+  echo "stage the result, and commit again." >&2
+  exit 1
+fi
