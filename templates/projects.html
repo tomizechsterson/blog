@@ -1,4 +1,5 @@
-{# /projects: one card per project, highest card_sort_order first. Card images should be 16:9. #}
+{# /projects: one card per project, highest card_sort_order first. Card images
+   are shown at 16:9 at every width; one with another shape is cropped to fit. #}
 {% extends "base.html" %}
 
 {% block content %}
@@ -14,7 +15,7 @@
         <div class="{% if project.extra.card_img %}h-full {% endif %}overflow-hidden rounded-md border-2 border-gray-200/60 dark:border-gray-700/60">
           {% if project.extra.card_img %}
           <a class="break-words" href="{{ project.path }}" aria-label="Link to {{ project.title }}">
-            <img alt="{{ project.title }}" src="{{ project.extra.card_img }}" class="object-cover object-center md:h-36 lg:h-48" width="544" height="306" loading="lazy" decoding="async" />
+            <img alt="{{ project.title }}" src="{{ project.extra.card_img }}" class="aspect-video w-full object-cover object-center" width="544" height="306" loading="lazy" decoding="async" />
           </a>
           {% endif %}
           <div class="p-6">
