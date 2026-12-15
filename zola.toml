@@ -1,0 +1,55 @@
+# Site-wide settings. Templates link with relative paths (page.path, not
+# page.permalink) so Vercel preview hosts work unchanged.
+base_url = "https://www.tomaseychaner.com"
+title = "Tomas's Site"
+description = "This site appears to have a few things. Eventually, it will hopefully have more things. With any luck, these things will be meaningful and/or valuable in some way. Ideally, they'll be valuable for someone other than me, but that's up to you."
+default_language = "en"
+
+# Five posts per tag page; feed gives each tag its /tags/<tag>/feed.xml.
+taxonomies = [{ name = "tags", paginate_by = 5, feed = true }]
+
+# Rendered by templates/feed.xml, which keeps long-published URLs and GUIDs.
+generate_feeds = true
+feed_filenames = ["feed.xml"]
+
+# Written to /search_index.en.json and read by static/js/site.js.
+build_search_index = true
+
+[markdown]
+external_links_target_blank = true
+github_alerts = true
+# Hover link beside each heading; markup in templates/anchor-link.html.
+insert_anchor_links = "left"
+bottom_footnotes = true
+
+[markdown.highlighting]
+error_on_missing_language = true
+theme = "night-owl"
+
+[search]
+# A plain JSON array of documents; despite the name, no Fuse library is used.
+index_format = "fuse_json"
+include_title = true
+include_description = true
+include_date = true
+include_path = true
+include_content = true
+
+[extra]
+author = "Tomas Eychaner"
+header_title = "A Site That Has Things"
+projects_description = "Things I'm currently working on, or believe are neat to share."
+locale = "en_US"
+social_banner = "/static/images/twitter-card.png"
+email = "tomas.eychaner@startmail.com"
+github = "https://github.com/tomizechsterson"
+linkedin = "https://www.linkedin.com"
+pluralsight = "https://app.pluralsight.com/profile/tomaseychaner"
+rumble = "https://rumble.com/user/tomizechsterson"
+nav = [
+  { href = "/", title = "Home" },
+  { href = "/blog/", title = "Blog" },
+  { href = "/tags/", title = "Tags" },
+  { href = "/projects/", title = "Projects" },
+  { href = "/about/", title = "About" },
+]

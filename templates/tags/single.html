@@ -1,0 +1,10 @@
+{# /tags/<tag> and its /page/N pages. #}
+{% extends "base.html" %}
+
+{% block content %}
+{% set list_title = term.name %}
+{% set list_pages = paginator.pages %}
+{% set list_base_path = term.path %}
+{% set active_tag = term.slug %}
+{% include "partials/post_list.html" %}
+{% endblock content %}

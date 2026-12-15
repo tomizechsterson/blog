@@ -1,0 +1,10 @@
+{# /blog and its /blog/page/N pages. #}
+{% extends "base.html" %}
+
+{% block content %}
+{% set list_title = "All Posts" %}
+{% set list_pages = paginator.pages %}
+{% set list_base_path = section.path %}
+{% set active_tag = "" %}
+{% include "partials/post_list.html" %}
+{% endblock content %}
