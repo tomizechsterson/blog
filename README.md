@@ -16,7 +16,7 @@ serves `static/css/site.css` exactly as committed.
 | `templates/` | Page templates ([Tera](https://keats.github.io/tera/)) |
 | `styles/tailwind.css` | Stylesheet source: theme, fonts, and hand-written rules |
 | `static/css/site.css` | Compiled stylesheet. Generated, but committed |
-| `static/js/site.js` | All client-side behavior: theme menu, mobile nav, copy buttons, search |
+| `static/js/` | Client-side behavior, one file per feature: theme menu, mobile nav, copy buttons, search. `site.js` loads the rest |
 | `static/static/` | Images, clips, favicons, and game demos, served at `/static/...` |
 | `scripts/` | Install, build, and lint helpers |
 | `biome.json` | Lint and format settings |
@@ -183,7 +183,7 @@ files are stored with Git LFS.
 ## Changing styles
 
 Do this whenever you edit `styles/tailwind.css` **or add a Tailwind class to a
-template or to `site.js`** that the site has not used before. Skip it and the
+template or to a script in `static/js/`** that the site has not used before. Skip it and the
 deploy succeeds but ships the old stylesheet, so the new class silently does
 nothing.
 
@@ -211,8 +211,8 @@ found; spell every class out whole.
 
 ## Checking code
 
-`static/js/site.js`, `styles/tailwind.css`, and the JSON config files are
-linted and format-checked with [Biome](https://biomejs.dev/):
+The scripts in `static/js/`, `styles/tailwind.css`, and the JSON config files
+are linted and format-checked with [Biome](https://biomejs.dev/):
 
 ```sh
 scripts/lint.sh
