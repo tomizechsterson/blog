@@ -15,9 +15,12 @@ There is deliberately **no `package.json`, no npm, and no Node tooling**. The si
 - `zola serve` — local preview at http://127.0.0.1:1111 with live reload.
 - `zola build` — build into `public/` (ignored). Fails on template errors and on unknown code-block languages.
 - `scripts/build_css.sh` — compile `styles/tailwind.css` into `static/css/site.css`. Add `--watch` while editing styles.
-- `scripts/install_tailwind.sh` — install the pinned Tailwind CLI locally.
+- `scripts/lint.sh` — lint and format-check `static/js/`, `styles/`, and the JSON config with Biome. Add `--write` to apply formatting and safe fixes.
+- `scripts/install_tailwind.sh`, `scripts/install_biome.sh` — install the pinned tools locally.
 
-There are no automated tests, no linter, no pre-commit hook, and no CI. `zola build` succeeding is the gate; check visual changes in the browser.
+There are no automated tests and no CI, by choice. A pre-commit hook (`scripts/pre-commit`, enabled per clone by `scripts/install_hooks.sh`) runs Biome on staged files and blocks the commit on a problem; it checks nothing else. So the rest of the gate is manual: `zola build` must succeed, a stale `site.css` is on you to catch, and visual changes get checked in the browser. Biome does not check templates or Markdown.
+
+The hook is a plain script linked into `.git/hooks`, where Git LFS keeps its own hooks. Do not set `core.hooksPath` or add a hook manager; either would displace the LFS hooks.
 
 ## The compiled stylesheet is committed
 
@@ -74,7 +77,7 @@ Rules that are easy to get wrong:
 
 ## Tool versions
 
-Zola and Tailwind are each pinned by version and SHA-256 in `scripts/install_zola.sh` (Vercel's install step) and `scripts/install_tailwind.sh` (local only). Change the version and hash together.
+Zola, Tailwind, and Biome are each pinned by version and SHA-256 in `scripts/install_zola.sh` (Vercel's install step), `scripts/install_tailwind.sh`, and `scripts/install_biome.sh` (both local only). Change the version and hash together; Biome's version also appears in `biome.json`'s `$schema`.
 
 ## Generated / ignored
 

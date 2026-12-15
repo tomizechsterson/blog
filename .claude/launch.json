@@ -4,11 +4,7 @@
     {
       "name": "zola",
       "runtimeExecutable": "zola",
-      "runtimeArgs": [
-        "serve",
-        "--port",
-        "1111"
-      ],
+      "runtimeArgs": ["serve", "--port", "1111"],
       "port": 1111
     }
   ]

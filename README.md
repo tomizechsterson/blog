@@ -3,7 +3,7 @@
 The source for <https://www.tomaseychaner.com>: a static blog and project
 showcase built with [Zola](https://www.getzola.org/) and styled with
 [Tailwind CSS](https://tailwindcss.com/). There is no `package.json` and no
-npm; the two tools are single binaries pinned by version and checksum.
+npm; the tools are single binaries pinned by version and checksum.
 
 Vercel builds the site with Zola only. **Vercel does not run Tailwind**: it
 serves `static/css/site.css` exactly as committed.
@@ -18,7 +18,8 @@ serves `static/css/site.css` exactly as committed.
 | `static/css/site.css` | Compiled stylesheet. Generated, but committed |
 | `static/js/site.js` | All client-side behavior: theme menu, mobile nav, copy buttons, search |
 | `static/static/` | Images, favicons, and game demos, served at `/static/...` |
-| `scripts/` | Install and build helpers |
+| `scripts/` | Install, build, and lint helpers |
+| `biome.json` | Lint and format settings |
 | `zola.toml` | Site settings, navigation links, and social links |
 | `vercel.json` | Build commands, response headers, and redirects |
 | `public/` | Build output. Ignored by git |
@@ -181,6 +182,30 @@ Tailwind only generates classes it finds written out in `templates/` and
 `static/js/`. A class name assembled at render time (`"h-" ~ size`) is not
 found; spell every class out whole.
 
+## Checking code
+
+`static/js/site.js`, `styles/tailwind.css`, and the JSON config files are
+linted and format-checked with [Biome](https://biomejs.dev/):
+
+```sh
+scripts/lint.sh
+```
+
+It exits non-zero if it finds a problem. To apply formatting and safe fixes:
+
+```sh
+scripts/lint.sh --write
+```
+
+A pre-commit hook runs the same check on staged files and blocks the commit
+if it finds a problem. It only looks at the files above, so a commit that
+touches just posts or templates passes straight through. Enable it once per
+clone (see [Setup](#setup)); skip it for one commit with
+`git commit --no-verify`.
+
+There is no CI. Templates and Markdown are not checked; `zola build` is what
+catches a broken template.
+
 ## Setup
 
 - **Zola:** put the release pinned in `scripts/install_zola.sh` on your `PATH`
@@ -191,7 +216,18 @@ found; spell every class out whole.
   scripts/install_tailwind.sh
   ```
 
+- **Biome** (Linux x64), installed the same way:
+
+  ```sh
+  scripts/install_biome.sh
+  ```
+
 - **Git LFS**, for the game files: `git lfs install`.
+- **Pre-commit hook**, after Biome is installed:
+
+  ```sh
+  scripts/install_hooks.sh
+  ```
 
 ## Upgrading the tools
 
@@ -203,6 +239,9 @@ values together.
   minor versions.
 - **Tailwind:** `scripts/install_tailwind.sh`. Rerun it, rerun `build_css.sh`,
   and commit the regenerated `site.css`.
+- **Biome:** `scripts/install_biome.sh`, plus the version in `biome.json`'s
+  `$schema` line. Rerun the script, then `scripts/lint.sh`; a new version can
+  add rules that flag existing code.
 
 ## Deployment
 
