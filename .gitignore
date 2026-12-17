@@ -7,9 +7,3 @@
 # Editors and OS
 .idea/
 .DS_Store
-
-# Left on disk from the Next.js site. Safe to delete locally; listed so they
-# never get committed by accident.
-/node_modules/
-/.next/
-/.yarn/
