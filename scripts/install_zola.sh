@@ -13,6 +13,8 @@ SHA256=7d77a4220a4f699cba2fc0e0c7859f780e887e269159ad4fab90e11ea16c906f
 DEST=${1:-/tmp}
 
 ARCHIVE="$DEST/zola.tar.gz"
+# Removed on every exit, so a download that fails the checksum is not left behind.
+trap 'rm -f "$ARCHIVE"' EXIT
 URL="https://github.com/getzola/zola/releases/download/$VERSION/zola-$VERSION-x86_64-unknown-linux-musl.tar.gz"
 
 curl -fsSL "$URL" -o "$ARCHIVE"
