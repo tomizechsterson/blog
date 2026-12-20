@@ -4,7 +4,7 @@ date = 2023-08-06T15:46:53
 description = "Yet another Godot tutorial that I can tinker with"
 
 [taxonomies]
-tags = ["godot", "tutorial", "action-rpg"]
+tags = ["godot", "tutorial", "rpg"]
 +++
 
 So, maybe this is indicative of a problem, but I've done another Godot tutorial that maybe one day I'll get around to

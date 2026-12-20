@@ -4,7 +4,7 @@ date = 2025-07-14T22:00:00
 description = "A new project for some reason"
 
 [taxonomies]
-tags = ["project", "web", "react"]
+tags = ["devlog", "web", "react"]
 +++
 
 # Step 0 - WTF?!

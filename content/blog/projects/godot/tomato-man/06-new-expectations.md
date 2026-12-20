@@ -4,7 +4,7 @@ date = 2025-10-24T19:50:00
 description = "New expectations going forward"
 
 [taxonomies]
-tags = ["godot", "project", "tomato-man", "platformer"]
+tags = ["godot", "devlog", "tomato-man", "platformer"]
 +++
 
 I've noticed something during this process of blogging/game dev dabbling: The growth of my Godot expertise doesn't seem to

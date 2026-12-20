@@ -4,7 +4,7 @@ date = 2023-06-03T12:30:00
 description = "Introducing my take on the Godot Space Asteroids tutorial"
 
 [taxonomies]
-tags = ["godot", "tutorial", "asteroids"]
+tags = ["godot", "tutorial", "shooter"]
 +++
 
 This was a tutorial to continue my learning in the Godot game engine. At my advanced age, I need way more of these than

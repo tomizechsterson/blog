@@ -4,7 +4,7 @@ date = 2023-07-02T19:44:08
 description = "The start of another Godot tutorial turned tinkering project"
 
 [taxonomies]
-tags = ["godot", "tutorial", "air-combat"]
+tags = ["godot", "tutorial", "shooter"]
 +++
 
 I've completed another Godot tutorial that I intend to turn into an experimenting project. This was a shorter one, so

@@ -5,7 +5,7 @@ draft = true
 description = "What are we REALLY doing here"
 
 [taxonomies]
-tags = ["project", "web", "react"]
+tags = ["devlog", "web", "react"]
 +++
 
 So, you might be wondering

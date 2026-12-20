@@ -4,8 +4,7 @@ date = 2025-09-20T14:21:05
 description = "What have we learned so far?"
 
 [taxonomies]
-tags = ["godot", "project", "tomato-man", "platformer"]
-
+tags = ["godot", "devlog", "tomato-man", "platformer"]
 [extra]
 toc = { to_heading = 2, exclude = "Learnings so Far", collapse = false }
 +++

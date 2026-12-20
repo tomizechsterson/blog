@@ -4,13 +4,6 @@
   "installCommand": "sh scripts/install_zola.sh",
   "buildCommand": "/tmp/zola build",
   "outputDirectory": "public",
-  "redirects": [
-    {
-      "source": "/tags/35x/:path*",
-      "destination": "/tags/3-5-x/:path*",
-      "permanent": true
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",

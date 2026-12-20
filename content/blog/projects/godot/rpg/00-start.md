@@ -4,8 +4,7 @@ date = 2026-02-03T12:22:00
 description = "How hard can it be???"
 
 [taxonomies]
-tags = ["godot", "project", "rpg"]
-
+tags = ["godot", "devlog", "rpg"]
 [extra]
 toc = { to_heading = 4, collapse = true }
 +++

@@ -4,8 +4,7 @@ date = 2025-12-24T01:30:00
 description = "Turns out Godot animations have a neat feature"
 
 [taxonomies]
-tags = ["godot", "project", "tomato-man", "platformer", "learning", "animation"]
-
+tags = ["godot", "devlog", "tomato-man", "platformer"]
 [extra]
 toc = { to_heading = 3, collapse = true }
 +++
