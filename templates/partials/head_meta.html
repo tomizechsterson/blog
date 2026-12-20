@@ -8,11 +8,14 @@
 {% set description = config.description %}
 {% set image = config.extra.social_banner %}
 {% set feed_path = "/feed.xml" %}
+{% set feed_title = config.title %}
 {% set is_post = false %}
 
 {% if page is defined %}
   {% set name = page.title %}
-  {% set description = page.description or config.description %}
+  {# extra.summary, when set, replaces the description in search results and
+     link previews only. Lists, search, and the feed keep page.description. #}
+  {% set description = page.extra.summary or page.description or config.description %}
   {% if page.path is starting_with(pat="/blog/") %}
     {% set is_post = true %}
     {% if page.extra.images %}{% set image = page.extra.images[0] %}{% endif %}
@@ -21,12 +24,18 @@
   {% set name = term.name %}
   {% set description = "Posts tagged " ~ term.name %}
   {% set feed_path = term.path ~ "feed.xml" %}
+  {% set feed_title = config.title ~ ": posts tagged " ~ term.name %}
 {% elif taxonomy is defined %}
   {% set name = "Tags" %}
   {% set description = "Things I blog about" %}
 {% elif section is defined and section.title %}
   {% set name = section.title %}
   {% set description = section.description or config.description %}
+{% endif %}
+
+{# /blog/page/N and /tags/<tag>/page/N say which page they are. #}
+{% if paginator is defined and paginator.current_index > 1 %}
+  {% set name = name ~ " - Page " ~ paginator.current_index %}
 {% endif %}
 
 {% set full_title = name ~ " | " ~ config.title if name else config.title %}
@@ -36,9 +45,8 @@
 
 <title>{{ full_title }}</title>
 <meta name="description" content="{{ description }}" />
-<meta name="robots" content="index, follow" />
 <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
-<link rel="alternate" type="application/rss+xml" href="{{ feed_path }}" />
+<link rel="alternate" type="application/rss+xml" title="{{ feed_title }}" href="{{ feed_path }}" />
 {# The 404 page is rendered without a path, so it gets no canonical URL. #}
 {% if current_path is defined %}
   {% set url = config.base_url ~ (current_path | trim_end(pat="/")) %}

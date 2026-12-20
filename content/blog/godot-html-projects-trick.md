@@ -6,6 +6,7 @@ description = "Today I discovered a neat little trick involving Godot HTML 5 exp
 [taxonomies]
 tags = ["godot", "web", "til"]
 [extra]
+summary = "How several Godot 3.5 HTML5 exports on one site can share a single engine .wasm file, so each project doesn't ship its own 15-20 MB copy."
 toc = { to_heading = 2, exclude = "Introduction", collapse = false }
 +++
 

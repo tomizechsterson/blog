@@ -59,6 +59,15 @@ tags = ["godot", "devlog"]
 - **`tags`** are shelves a reader would browse, not keywords. Reuse an existing
   tag, and add a new one only if a second post will plausibly share it. Each
   tag gets its own page and feed.
+- **`summary`** (optional, under `[extra]`) replaces `description` in search
+  results and link previews only. Use it when the description is a teaser:
+  the teaser still shows in lists, search, and the feed, while the summary
+  says plainly what the post covers, in about 155 characters or fewer.
+
+  ```toml
+  [extra]
+  summary = "How Godot 3.5 HTML5 exports can share one engine .wasm file"
+  ```
 - **`draft = true`** keeps a post out of the build entirely.
 
 ### A new folder needs an `_index.md`

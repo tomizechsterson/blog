@@ -5,6 +5,9 @@ description = "A new project for some reason"
 
 [taxonomies]
 tags = ["devlog", "web", "react"]
+
+[extra]
+summary = "Planning a text-based RPG for the web, inspired by Legend of the Red Dragon, with React, C#, and a database, to practice hexagonal architecture and TDD."
 +++
 
 # Step 0 - WTF?!

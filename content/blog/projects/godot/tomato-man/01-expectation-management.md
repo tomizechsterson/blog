@@ -6,6 +6,7 @@ description = "Hey, we made it to two!"
 [taxonomies]
 tags = ["godot", "devlog", "tomato-man", "platformer"]
 [extra]
+summary = "What to expect from the Tomato Man devlog: irregular posts and a tutorial-sized Godot platformer with a couple of levels, enemies, and pickups."
 toc = { to_heading = 3, collapse = false }
 +++
 

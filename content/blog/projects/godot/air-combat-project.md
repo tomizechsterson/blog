@@ -5,6 +5,9 @@ description = "The start of another Godot tutorial turned tinkering project"
 
 [taxonomies]
 tags = ["godot", "tutorial", "shooter"]
+
+[extra]
+summary = "A short Godot tutorial that builds a basic side-scrolling shoot-'em-up, the issues it left behind, and the plan to fix a few of them."
 +++
 
 I've completed another Godot tutorial that I intend to turn into an experimenting project. This was a shorter one, so

@@ -5,6 +5,9 @@ description = "A tutorial with some more features and a different genre"
 
 [taxonomies]
 tags = ["godot", "tutorial", "rpg"]
+
+[extra]
+summary = "A long, paid Godot tutorial that builds a turn-based RPG: a new genre, with features and techniques worth reusing in other projects."
 +++
 
 Ok, so maybe I have a bit of a problem... However, in my defense, this tutorial was a paid one, and included a handful

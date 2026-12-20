@@ -6,6 +6,7 @@ description = "How hard can it be???"
 [taxonomies]
 tags = ["godot", "devlog", "rpg"]
 [extra]
+summary = "Starting a Godot RPG in the style of the early Ultima games: grid movement, turn-based combat, NPC dialogue, and the goals and scope for the project."
 toc = { to_heading = 4, collapse = true }
 +++
 

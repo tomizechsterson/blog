@@ -5,6 +5,9 @@ description = "Yet another Godot tutorial that I can tinker with"
 
 [taxonomies]
 tags = ["godot", "tutorial", "rpg"]
+
+[extra]
+summary = "Notes from a Godot action RPG tutorial: call down, signal up between nodes, hit and hurt boxes, and AnimationTree for run, attack, and roll animations."
 +++
 
 So, maybe this is indicative of a problem, but I've done another Godot tutorial that maybe one day I'll get around to

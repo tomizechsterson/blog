@@ -5,6 +5,9 @@ description = "The Retro Platformer tutorial finished and ready for some embelli
 
 [taxonomies]
 tags = ["godot", "tutorial", "platformer"]
+
+[extra]
+summary = "A Godot tutorial covering tile sets, tile maps, and basic camera work, resulting in a 2D side-scrolling retro platformer with coins to collect."
 +++
 
 This is another Godot project walkthrough that was very helpful in teaching tile-sets, tile-maps, and some basic camera

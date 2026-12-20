@@ -6,6 +6,9 @@ description = "When a Tortoise SVN file directory is corrupted in Windows 7, the
 
 [taxonomies]
 tags = ["windows", "svn"]
+
+[extra]
+summary = "A 2010 post kept for posterity: fixing Tortoise SVN's 'file or directory is corrupted and unreadable' error on Windows 7 when the usual fix fails."
 +++
 
 **NOTE:** This is a _very_ old post I made way back on 2/20/2010 that I'm bringing here to help test as I become

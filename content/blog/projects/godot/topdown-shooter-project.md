@@ -5,6 +5,9 @@ description = "A Godot tutorial for more tinkering"
 
 [taxonomies]
 tags = ["godot", "tutorial", "shooter"]
+
+[extra]
+summary = "A Godot tutorial that builds a simple top-down shooter, including A* pathfinding for the enemy AI and a pause feature."
 +++
 
 This was a tutorial that went over creating a simple top-down shooter game. I liked how this tutorial included the use

@@ -6,6 +6,7 @@ description = "Well that was something"
 [taxonomies]
 tags = ["godot", "devlog", "tomato-man", "platformer"]
 [extra]
+summary = "Restarting a level in Godot with queue_free(), instantiate(), and add_child(), why Tomato Man won't get a Mac build, and what comes next."
 toc = { to_heading = 6, collapse = true }
 +++
 

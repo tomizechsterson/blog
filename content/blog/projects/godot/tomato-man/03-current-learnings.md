@@ -6,6 +6,7 @@ description = "What have we learned so far?"
 [taxonomies]
 tags = ["godot", "devlog", "tomato-man", "platformer"]
 [extra]
+summary = "Lessons from building Tomato Man in Godot: fixing a wall-slide bug with raycasts, CI and builds for several platforms, and state machines."
 toc = { to_heading = 2, exclude = "Learnings so Far", collapse = false }
 +++
 
