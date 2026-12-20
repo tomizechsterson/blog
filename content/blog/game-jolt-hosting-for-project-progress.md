@@ -5,6 +5,9 @@ description = "Let's try Game Jolt for doing this devlog stuff"
 
 [taxonomies]
 tags = ["godot", "game-jolt"]
+
+[extra]
+summary = "Why the Godot learning projects are moving to Game Jolt: current builds and devlogs live there, while each tutorial's initial state stays on this site."
 +++
 
 [Game Jolt](https://gamejolt.com/about) seems to be a pretty good place for hosting indie games, with the option to put them up for free

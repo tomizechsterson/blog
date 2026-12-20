@@ -5,6 +5,9 @@ description = "Try dev-logging maybe?"
 
 [taxonomies]
 tags = ["godot", "devlog", "tomato-man", "platformer", "game-jolt"]
+
+[extra]
+summary = "Kicking off Tomato Man, a side-scrolling Godot platformer built without following a tutorial, and what this devlog will and won't cover."
 +++
 
 So, about that Godot project... It seems to be continuing with its momentum, so I'm going to go ahead and embrace that.

@@ -5,6 +5,9 @@ description = "New expectations going forward"
 
 [taxonomies]
 tags = ["godot", "devlog", "tomato-man", "platformer"]
+
+[extra]
+summary = "New expectations for the Tomato Man devlog: fewer posts, saved for bigger topics, so game development comes first. Plus progress on the carrot enemy."
 +++
 
 I've noticed something during this process of blogging/game dev dabbling: The growth of my Godot expertise doesn't seem to

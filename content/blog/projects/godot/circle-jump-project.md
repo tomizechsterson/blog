@@ -5,6 +5,9 @@ description = "The beginning of a mobile-friendly, one-tap game"
 
 [taxonomies]
 tags = ["godot", "tutorial"]
+
+[extra]
+summary = "A Godot tutorial that builds a one-tap, beat-your-high-score game designed for mobile, playable with a mouse or a touch screen."
 +++
 
 This tutorial created a game that's actually designed to be run on a mobile device. There is a somewhat embarrassing

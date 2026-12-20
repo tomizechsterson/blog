@@ -6,6 +6,7 @@ description = "Ok, so where are we, anyway?"
 [taxonomies]
 tags = ["godot", "devlog", "tomato-man", "platformer"]
 [extra]
+summary = "Tomato Man so far: run, double-jump, wall slide, pickups, and a UI that tracks them. Next up is closing the game loop and a versioning scheme."
 toc = { to_heading = 2, collapse = false }
 +++
 

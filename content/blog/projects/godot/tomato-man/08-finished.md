@@ -5,6 +5,9 @@ description = "We've gone far enough with this one"
 
 [taxonomies]
 tags = ["godot", "devlog", "tomato-man", "platformer"]
+
+[extra]
+summary = "Wrapping up Tomato Man: enemies that take two hits, sounds and music, and a look back at reaching the tutorial-sized goal."
 +++
 
 This looks to me like a fine place to put a bow on this project. Since last time, we've enhanced the enemy interaction a bit,

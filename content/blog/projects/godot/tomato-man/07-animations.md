@@ -6,6 +6,7 @@ description = "Turns out Godot animations have a neat feature"
 [taxonomies]
 tags = ["godot", "devlog", "tomato-man", "platformer"]
 [extra]
+summary = "Using a blend tree in Godot's AnimationTree to layer a state such as temporary invulnerability over a 2D state machine, plus Tomato Man progress."
 toc = { to_heading = 3, collapse = true }
 +++
 

@@ -6,6 +6,7 @@ description = "What in the world are we actually doing now?"
 [taxonomies]
 tags = ["godot", "devlog", "tomato-man", "platformer"]
 [extra]
+summary = "Next steps for Tomato Man: ending and restarting a level, and whether Godot signals should chain up the scene tree or connect directly."
 toc = { to_heading = 3, collapse = true }
 +++
 

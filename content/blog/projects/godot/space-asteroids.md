@@ -5,6 +5,9 @@ description = "Introducing my take on the Godot Space Asteroids tutorial"
 
 [taxonomies]
 tags = ["godot", "tutorial", "shooter"]
+
+[extra]
+summary = "A Godot tutorial that builds a basic top-down vertical shooter, and the start of a project for trying out further ideas."
 +++
 
 This was a tutorial to continue my learning in the Godot game engine. At my advanced age, I need way more of these than
