@@ -4,7 +4,7 @@ date = 2026-01-05T12:05:00
 description = "We've gone far enough with this one"
 
 [taxonomies]
-tags = ["godot", "project", "tomato-man", "platformer"]
+tags = ["godot", "devlog", "tomato-man", "platformer"]
 +++
 
 This looks to me like a fine place to put a bow on this project. Since last time, we've enhanced the enemy interaction a bit,

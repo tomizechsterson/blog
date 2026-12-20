@@ -67,7 +67,7 @@ Rules that are easy to get wrong:
 ## Things that must not change casually
 
 - **Feed GUIDs.** `templates/feed.xml` emits item links and GUIDs without a trailing slash. Changing their form makes every feed reader re-announce every post.
-- **URLs.** Posts and tags are served at long-published URLs. A rename needs a redirect in `vercel.json`.
+- **URLs.** Posts are served at long-published URLs. Renaming one needs a redirect in `vercel.json`. Tag URLs are the exception: a renamed or retired tag is left to 404, with no redirect.
 - **`static/static/`.** The doubled name is intentional: Zola copies `static/` to the site root, and assets have always been served under `/static/...`.
 - **Security headers** in `vercel.json`. The content security policy allows inline scripts and `unsafe-eval` because the Godot web exports under `/static/games/` need them. `media-src 'self'` is what lets the `clip` component play video from this site; media hosted elsewhere is blocked. `zola serve` sends none of these headers, so a policy change can only be exercised on a Vercel deployment or a local server that adds them.
 

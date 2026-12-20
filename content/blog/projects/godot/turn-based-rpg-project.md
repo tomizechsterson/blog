@@ -4,7 +4,7 @@ date = 2023-09-18T19:34:17
 description = "A tutorial with some more features and a different genre"
 
 [taxonomies]
-tags = ["godot", "tutorial", "turn-based-rpg"]
+tags = ["godot", "tutorial", "rpg"]
 +++
 
 Ok, so maybe I have a bit of a problem... However, in my defense, this tutorial was a paid one, and included a handful

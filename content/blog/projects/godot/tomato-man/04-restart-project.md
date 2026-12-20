@@ -4,8 +4,7 @@ date = 2025-09-26T13:11:00
 description = "What in the world are we actually doing now?"
 
 [taxonomies]
-tags = ["godot", "project", "tomato-man", "platformer"]
-
+tags = ["godot", "devlog", "tomato-man", "platformer"]
 [extra]
 toc = { to_heading = 3, collapse = true }
 +++

@@ -4,7 +4,7 @@ date = 2023-10-11T19:51:54
 description = "Let's try Game Jolt for doing this devlog stuff"
 
 [taxonomies]
-tags = ["godot", "game", "jolt"]
+tags = ["godot", "game-jolt"]
 +++
 
 [Game Jolt](https://gamejolt.com/about) seems to be a pretty good place for hosting indie games, with the option to put them up for free

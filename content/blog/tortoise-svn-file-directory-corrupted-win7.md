@@ -5,7 +5,7 @@ updated = 2023-07-02T22:50:00
 description = "When a Tortoise SVN file directory is corrupted in Windows 7, the solutions that Google produces work for everyone else but me. Go figure. This is the story of my glorious triumph over Tortoise's efforts to thwart my progress in whatever I was working on at the time."
 
 [taxonomies]
-tags = ["windows-7", "tortoise", "svn", "directory", "corrupted"]
+tags = ["windows", "svn"]
 +++
 
 **NOTE:** This is a _very_ old post I made way back on 2/20/2010 that I'm bringing here to help test as I become

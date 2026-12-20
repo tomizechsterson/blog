@@ -4,7 +4,7 @@ date = 2023-07-04T11:51:58
 description = "The Retro Platformer tutorial finished and ready for some embellishment"
 
 [taxonomies]
-tags = ["godot", "tutorial", "retro-platformer"]
+tags = ["godot", "tutorial", "platformer"]
 +++
 
 This is another Godot project walkthrough that was very helpful in teaching tile-sets, tile-maps, and some basic camera

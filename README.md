@@ -21,7 +21,7 @@ serves `static/css/site.css` exactly as committed.
 | `scripts/` | Install, build, and lint helpers |
 | `biome.json` | Lint and format settings |
 | `zola.toml` | Site settings, navigation links, and social links |
-| `vercel.json` | Build commands, response headers, and redirects |
+| `vercel.json` | Build commands and response headers |
 | `public/` | Build output. Ignored by git |
 
 ## Local preview
@@ -49,13 +49,16 @@ date = 2026-01-05T19:30:00
 description = "One-line summary, shown in lists, search, and the feed"
 
 [taxonomies]
-tags = ["godot", "project"]
+tags = ["godot", "devlog"]
 +++
 ```
 
 - **`date`** is your local clock time, with no time zone and no `Z`. It is
   shown as written.
 - **`updated`** (optional) is the last-modified date.
+- **`tags`** are shelves a reader would browse, not keywords. Reuse an existing
+  tag, and add a new one only if a second post will plausibly share it. Each
+  tag gets its own page and feed.
 - **`draft = true`** keeps a post out of the build entirely.
 
 ### A new folder needs an `_index.md`
@@ -274,5 +277,5 @@ values together.
 ## Deployment
 
 Pushing to `master` deploys to production on Vercel; any other branch gets a
-preview. `vercel.json` holds the install and build commands, the security
-headers sent with every response, and redirects for URLs that have moved.
+preview. `vercel.json` holds the install and build commands and the security
+headers sent with every response.

@@ -4,7 +4,7 @@ date = 2023-08-01T21:44:52
 description = "A Godot tutorial for more tinkering"
 
 [taxonomies]
-tags = ["godot", "tutorial", "topdown-shooter"]
+tags = ["godot", "tutorial", "shooter"]
 +++
 
 This was a tutorial that went over creating a simple top-down shooter game. I liked how this tutorial included the use

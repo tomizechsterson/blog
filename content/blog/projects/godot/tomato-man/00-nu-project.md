@@ -4,7 +4,7 @@ date = 2025-09-08T22:00:00
 description = "Try dev-logging maybe?"
 
 [taxonomies]
-tags = ["godot", "project", "tomato-man", "platformer", "game", "jolt"]
+tags = ["godot", "devlog", "tomato-man", "platformer", "game-jolt"]
 +++
 
 So, about that Godot project... It seems to be continuing with its momentum, so I'm going to go ahead and embrace that.

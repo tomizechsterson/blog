@@ -4,7 +4,7 @@ date = 2023-07-18T19:48:48
 description = "The beginning of a mobile-friendly, one-tap game"
 
 [taxonomies]
-tags = ["godot", "tutorial", "circle-jump"]
+tags = ["godot", "tutorial"]
 +++
 
 This tutorial created a game that's actually designed to be run on a mobile device. There is a somewhat embarrassing
