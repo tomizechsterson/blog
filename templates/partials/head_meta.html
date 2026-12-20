@@ -13,7 +13,9 @@
 
 {% if page is defined %}
   {% set name = page.title %}
-  {% set description = page.description or config.description %}
+  {# extra.summary, when set, replaces the description in search results and
+     link previews only. Lists, search, and the feed keep page.description. #}
+  {% set description = page.extra.summary or page.description or config.description %}
   {% if page.path is starting_with(pat="/blog/") %}
     {% set is_post = true %}
     {% if page.extra.images %}{% set image = page.extra.images[0] %}{% endif %}
