@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+{#- Replaces Zola's built-in sitemap so every URL matches the page's canonical
+    link in partials/head_meta.html: no trailing slash.
+
+    Zola lists /page/1/ for each paginated section and tag. Those are redirect
+    stubs to the unpaginated URL, so they are skipped.
+
+    lastmod is cut to the date. Post dates are local clock time with no zone,
+    and Zola would otherwise print them with a "Z" as if they were UTC. -#}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    {%- for sitemap_entry in entries %}
+    {%- if sitemap_entry.permalink is not ending_with(pat="/page/1/") %}
+    <url>
+        <loc>{{ sitemap_entry.permalink | trim_end(pat="/") | escape_xml | safe }}</loc>
+        {%- if sitemap_entry.updated %}
+        <lastmod>{{ sitemap_entry.updated[:10] }}</lastmod>
+        {%- endif %}
+    </url>
+    {%- endif %}
+    {%- endfor %}
+</urlset>

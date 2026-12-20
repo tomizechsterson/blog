@@ -1,5 +1,6 @@
 +++
 title = "About"
+description = "About Tomas Eychaner, a software engineer who writes here about side projects, Godot, and learning in the Linux ecosystem."
 template = "about.html"
 
 [extra]

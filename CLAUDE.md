@@ -62,6 +62,7 @@ Rules that are easy to get wrong:
 - `partials/head_meta.html` produces all titles, descriptions, canonical URLs, Open Graph tags, and structured data. Page templates do not set their own.
 - `components.html` and `icons.html` hold the reusable components. Two are called from Markdown content: `image`, and `clip` for short silent videos used in place of GIFs (converted with `scripts/gif_to_mp4.sh`, which needs ffmpeg locally).
 - `post.html` rewrites Zola's footnote output (absolute links to in-page links, plus a heading) and fills the `<!-- toc -->` marker. Only posts get this; a footnote elsewhere would be uncorrected.
+- `sitemap.xml` replaces Zola's built-in sitemap so its URLs match the canonical links from `head_meta.html` (no trailing slash) and leave out the `/page/1/` redirect stubs. Change the canonical form in both places or neither.
 - Link with `page.path`, never `page.permalink`. Permalinks are absolute on the production domain and break Vercel previews.
 
 ## Things that must not change casually

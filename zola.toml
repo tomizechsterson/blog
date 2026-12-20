@@ -2,7 +2,9 @@
 # page.permalink) so Vercel preview hosts work unchanged.
 base_url = "https://www.tomaseychaner.com"
 title = "Tomas's Site"
-description = "This site appears to have a few things. Eventually, it will hopefully have more things. With any luck, these things will be meaningful and/or valuable in some way. Ideally, they'll be valuable for someone other than me, but that's up to you."
+# The meta description for the home page and any page without its own, and
+# the feed's description. Search results cut off near 155 characters.
+description = "Tomas Eychaner's blog about Godot game development: tutorials, devlogs, and playable projects, plus the occasional web tangent."
 default_language = "en"
 
 # Five posts per tag page; feed gives each tag its /tags/<tag>/feed.xml.
@@ -38,7 +40,8 @@ include_content = true
 [extra]
 author = "Tomas Eychaner"
 header_title = "A Site That Has Things"
-projects_description = "Things I'm currently working on, or believe are neat to share."
+# Shown under the heading on the home page.
+tagline = "This site appears to have a few things. Eventually, it will hopefully have more things. With any luck, these things will be meaningful and/or valuable in some way. Ideally, they'll be valuable for someone other than me, but that's up to you."
 locale = "en_US"
 social_banner = "/static/images/twitter-card.png"
 email = "tomas.eychaner@startmail.com"

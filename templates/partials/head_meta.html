@@ -19,13 +19,14 @@
   {% endif %}
 {% elif term is defined %}
   {% set name = term.name %}
-  {% set description = config.title ~ " " ~ term.name ~ " tagged content" %}
+  {% set description = "Posts tagged " ~ term.name %}
   {% set feed_path = term.path ~ "feed.xml" %}
 {% elif taxonomy is defined %}
   {% set name = "Tags" %}
   {% set description = "Things I blog about" %}
 {% elif section is defined and section.title %}
   {% set name = section.title %}
+  {% set description = section.description or config.description %}
 {% endif %}
 
 {% set full_title = name ~ " | " ~ config.title if name else config.title %}
