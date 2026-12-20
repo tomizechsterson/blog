@@ -29,6 +29,11 @@
   {% set description = section.description or config.description %}
 {% endif %}
 
+{# /blog/page/N and /tags/<tag>/page/N say which page they are. #}
+{% if paginator is defined and paginator.current_index > 1 %}
+  {% set name = name ~ " - Page " ~ paginator.current_index %}
+{% endif %}
+
 {% set full_title = name ~ " | " ~ config.title if name else config.title %}
 {# Posts share under their own title; every other page carries the site name. #}
 {% set share_title = name if is_post else full_title %}
